@@ -587,6 +587,11 @@ if ( ! class_exists( 'WPBDP_Admin' ) ) {
 <script>
 	submenuItem = document.querySelector( '.wpbdp-upgrade-submenu' );
 	if ( null !== submenuItem ) {
+		link = submenuItem.closest( 'a' );
+		if ( link ) {
+			link.target = '_blank';
+			link.rel = 'noopener';
+		}
 		li = submenuItem.parentNode.parentNode;
 		if ( li ) {
 			li.classList.add( 'wpbdp-submenu-highlight' );
@@ -1049,7 +1054,7 @@ if ( ! class_exists( 'WPBDP_Admin' ) ) {
 			?>
 			<div class="wpbdp-notice wpbdp-upgrade-bar wpbdp-inline-notice">
 				You're using Business Directory Plugin Lite. To unlock more features consider
-				<a href="<?php echo esc_url( $cta_url ); ?>">
+				<a href="<?php echo esc_url( $cta_url ); ?>" target="_blank" rel="noopener">
 					<?php echo esc_html( $cta_text ); ?>
 				</a>
 			</div>
