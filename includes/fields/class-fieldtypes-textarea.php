@@ -45,13 +45,15 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 
 		$listing_content = $post->post_content;
 
-		return preg_replace_callback(
+		$escaped = preg_replace_callback(
 			'/' . get_shortcode_regex() . '/',
 			function ( $shortcode ) use ( $listing_content ) {
 				return $this->escape_listing_shortcode( $shortcode, $listing_content );
 			},
 			$content
 		);
+
+		return $escaped ?? $content;
 	}
 
 	/**
@@ -72,7 +74,8 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 			return $shortcode[0];
 		}
 
-		return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), $shortcode[0] );
+		// Unlike &#91;, unescape_invalid_shortcodes() doesn't turn &#091; back into a bracket.
+		return str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), $shortcode[0] );
 	}
 
 	/**
