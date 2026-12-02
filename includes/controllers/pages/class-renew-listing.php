@@ -233,11 +233,22 @@ class WPBDP__Views__Renew_Listing extends WPBDP__Authenticated_Listing_View {
 	 * @return array
 	 */
 	private function get_renewal_plans() {
-		return wpbdp_get_fee_plans(
-			array(
-				'categories' => $this->listing->get_categories( 'ids' ),
-			)
+		$categories      = $this->listing->get_categories( 'ids' );
+		$current_plan_id = (int) $this->plan->fee_id;
+
+		$plans = array_filter(
+			wpbdp_get_fee_plans(),
+			function ( $plan ) use ( $categories, $current_plan_id ) {
+				if ( $plan->supports_category_selection( $categories ) ) {
+					return true;
+				}
+
+				// Variable pricing charges nothing for categories the plan doesn't support.
+				return (int) $plan->id === $current_plan_id && 'variable' !== $plan->pricing_model;
+			}
 		);
+
+		return array_values( $plans );
 	}
 
 	/**
