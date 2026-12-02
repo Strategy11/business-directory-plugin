@@ -8,11 +8,92 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	private $tinymce_settings   = array();
 	private $quicktags_settings = array();
 
+	/**
+	 * Whether the Description field runs shortcodes. Null until checked.
+	 *
+	 * @since x.x
+	 *
+	 * @var bool|null
+	 */
+	private $content_allows_shortcodes;
+
 	public function __construct() {
 		parent::__construct( _x( 'Textarea', 'form-fields api', 'business-directory-plugin' ) );
 
 		add_filter( 'wpbdp_form_field_html_value', array( $this, 'maybe_shorten_output_in_excerpt' ), 10, 4 );
 		add_filter( 'wpbdp_render_listing_fields', array( $this, 'maybe_hide_excerpt_field' ), 10, 3 );
+
+		// Before core embeds (8) and do_shortcode (11).
+		add_filter( 'the_content', array( $this, 'disable_listing_content_shortcodes' ), 7 );
+	}
+
+	/**
+	 * Keep shortcodes in a listing's content from running when the Description field doesn't allow them.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $content Post content.
+	 *
+	 * @return string
+	 */
+	public function disable_listing_content_shortcodes( $content ) {
+		$post = get_post();
+
+		if ( ! $post || WPBDP_POST_TYPE !== $post->post_type || $this->listing_content_allows_shortcodes() ) {
+			return $content;
+		}
+
+		$listing_content = $post->post_content;
+
+		$escaped = preg_replace_callback(
+			'/' . get_shortcode_regex() . '/',
+			function ( $shortcode ) use ( $listing_content ) {
+				return $this->escape_listing_shortcode( $shortcode, $listing_content );
+			},
+			$content
+		);
+
+		return $escaped ?? $content;
+	}
+
+	/**
+	 * Escape the brackets of a shortcode that comes from the listing's own content.
+	 *
+	 * @since x.x
+	 *
+	 * @param array  $shortcode       Shortcode regex match.
+	 * @param string $listing_content The listing's raw post content.
+	 *
+	 * @return string
+	 */
+	private function escape_listing_shortcode( $shortcode, $listing_content ) {
+		// [[tag]] is already shown as text by do_shortcode().
+		$is_escaped = '[' === $shortcode[1] && ']' === $shortcode[6];
+
+		if ( $is_escaped || false === strpos( $listing_content, $shortcode[0] ) ) {
+			return $shortcode[0];
+		}
+
+		// Unlike &#91;, unescape_invalid_shortcodes() doesn't turn &#091; back into a bracket.
+		return str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), $shortcode[0] );
+	}
+
+	/**
+	 * Check if the Description field runs shortcodes when the plugin displays it.
+	 *
+	 * @since x.x
+	 *
+	 * @return bool
+	 */
+	private function listing_content_allows_shortcodes() {
+		if ( null === $this->content_allows_shortcodes ) {
+			$fields = wpbdp_get_form_fields( array( 'association' => 'content' ) );
+			$field  = $fields ? reset( $fields ) : null;
+
+			$this->content_allows_shortcodes = ! $field || $field->data( 'allow_shortcodes' ) || $field->data( 'allow_filters' );
+		}
+
+		return $this->content_allows_shortcodes;
 	}
 
 	public function get_id() {
