@@ -889,7 +889,7 @@ class WPBDP__Shortcodes {
 	 * Follows the same rule as [businessdirectory-listing]. The listing shown on the current
 	 * single listing page was already checked by the main query.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int|string $id_or_slug Listing id or slug.
 	 *

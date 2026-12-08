@@ -1224,7 +1224,7 @@ function _wpbdp_template_mode( $template ) {
  * Users without backend access only get published listings. Other users rely on
  * WP_Query's own status and capability checks for single posts.
  *
- * @since x.x
+ * @since 6.4.31
  *
  * @param int $listing_id Listing ID.
  *

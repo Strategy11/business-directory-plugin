@@ -4,7 +4,7 @@ Tags: business directory, directory plugin, member directory, listing manager, c
 Requires at least: 5.9
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 6.4.30
+Stable tag: 6.4.31
 License: GPLv2 or later
 
 Build a business directory or member directory on WordPress, complete with a listing manager and directory website builder. No developer needed.
@@ -221,6 +221,22 @@ See the guide on [translating the Business Directory Plugin into another languag
 Yes, with one restriction: do not "network activate" the plugin, since that would share the database across every site. Activate it only on the sub-sites that need it, under Plugins -> Add New as the Administrator user. Don't activate it as the "super admin."
 
 == Changelog ==
+= 6.4.31 =
+* Enhancement: Upgrade links now open in a new tab
+* Enhancement: Listing's current plan displays on the renewal page
+* Enhancement: Add-on install and activation errors now show readable messages
+* Enhancement: Core's cache now used for the global stylesheet
+* Fix: Listing content shortcodes stay inert when the Description field disallows them
+* Fix: Image uploads respect the plan image limit in the Media Library picker
+* Fix: Listing uses only its own images as the thumbnail
+* Fix: Stripe payment completion verifies the amount paid
+* Fix: Directory menu stays combined for users without BD admin pages
+* Fix: Server requirements notice can now be dismissed correctly
+* Fix: Directory login redirect stays on the site
+* Fix: Buttons remain visible when theme uses undefined preset colors
+* Fix: Search only includes fields available to the visitor
+* Fix: Listing detail shortcodes only render viewable listings
+
 = 6.4.30 =
 * Enhancement: WPML multilingual support improvements including language preservation and search translations
 * Enhancement: Listing owners can now delete images they uploaded
@@ -329,5 +345,3 @@ Yes, with one restriction: do not "network activate" the plugin, since that woul
 = 6.4.15 =
 * Fix: Vulnerability when submitting a new listing
 
-= 6.4.14 =
-* Fix: Fatal error with translated websites

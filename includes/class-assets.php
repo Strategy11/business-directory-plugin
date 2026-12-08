@@ -368,7 +368,7 @@ class WPBDP__Assets {
 	 * A preset color that the theme references but never defines is invalid CSS,
 	 * which makes buttons using it transparent.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param mixed $color The color from theme.json.
 	 *

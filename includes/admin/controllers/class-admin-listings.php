@@ -672,7 +672,7 @@ class WPBDP_Admin_Listings {
 	/**
 	 * Whether an image can be attached to a listing as its thumbnail from the admin.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $image_id   Attachment ID.
 	 * @param int $listing_id Listing ID.
@@ -688,7 +688,7 @@ class WPBDP_Admin_Listings {
 	/**
 	 * Keep only the image meta of images that belong to the listing.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $meta       Image meta from the request, keyed by attachment ID.
 	 * @param int   $listing_id Listing ID.
@@ -936,7 +936,7 @@ class WPBDP_Admin_Listings {
 	/**
 	 * Delete all payments of a listing from the listing editor.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return void
 	 */

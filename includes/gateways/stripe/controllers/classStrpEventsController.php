@@ -16,7 +16,7 @@ class WPBDPStrpEventsController {
 	/**
 	 * The Checkout session that created the current payment intent, if found.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @var object|null
 	 */
@@ -376,7 +376,7 @@ class WPBDPStrpEventsController {
 	 * Payment items can change while an older Checkout session is still open, so
 	 * the amount paid may not match the current payment.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param WPBDP_Payment $payment The payment the intent belongs to.
 	 *
@@ -401,7 +401,7 @@ class WPBDPStrpEventsController {
 	/**
 	 * Add a note to the payment when the amount paid on Stripe differs from the payment total.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param WPBDP_Payment $payment  The payment the intent belongs to.
 	 * @param int           $paid     Amount paid, in the smallest currency unit.
@@ -437,7 +437,7 @@ class WPBDPStrpEventsController {
 	 * With Stripe Adaptive Pricing the customer may be charged in another currency,
 	 * and the session keeps the original amount in currency_conversion.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array{0: int, 1: string} Amount in the smallest currency unit and lowercase currency code.
 	 */
@@ -457,7 +457,7 @@ class WPBDPStrpEventsController {
 	/**
 	 * Normalize a Stripe amount and currency pair for comparison.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int|string $amount   Amount in the smallest currency unit.
 	 * @param string     $currency Currency code.

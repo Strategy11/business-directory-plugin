@@ -34,7 +34,7 @@ class AddonInstallResponseTest extends WPUnitTestCase {
 	private $output = '';
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	protected function after_setup() {
 		if ( ! class_exists( 'WPBDP_Addons_Controller' ) ) {
@@ -49,7 +49,7 @@ class AddonInstallResponseTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		remove_filter( 'filesystem_method', array( $this, 'use_direct_filesystem' ) );
@@ -69,7 +69,7 @@ class AddonInstallResponseTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testInstallRepliesWithTheErrorWhenTheAddonIsNotInstalled() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
@@ -86,7 +86,7 @@ class AddonInstallResponseTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testActivateRepliesWithAMessageWhenTheAddonCannotBeActivated() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
@@ -99,7 +99,7 @@ class AddonInstallResponseTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $handler Controller AJAX method.
 	 * @param string $plugin  Posted plugin value.
@@ -140,7 +140,7 @@ class AddonInstallResponseTest extends WPUnitTestCase {
 	/**
 	 * Keep the request output instead of printing it.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $buffer Output.
 	 *
@@ -153,7 +153,7 @@ class AddonInstallResponseTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return string
 	 */
@@ -164,7 +164,7 @@ class AddonInstallResponseTest extends WPUnitTestCase {
 	/**
 	 * Serve a small plugin ZIP instead of downloading the package.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return string Path to the package.
 	 */
@@ -179,7 +179,7 @@ class AddonInstallResponseTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $options Upgrader package options.
 	 *
@@ -192,7 +192,7 @@ class AddonInstallResponseTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return callable
 	 */
@@ -201,7 +201,7 @@ class AddonInstallResponseTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param mixed $message Die message.
 	 *

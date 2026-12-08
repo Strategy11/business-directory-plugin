@@ -26,7 +26,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	private $requested_urls = array();
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	protected function after_setup() {
 		if ( ! class_exists( 'WPBDP_Addons_Controller' ) ) {
@@ -38,7 +38,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		remove_filter( 'pre_http_request', array( $this, 'block_http_request' ), 10 );
@@ -50,7 +50,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testInstallIsRefusedWhenUserCannotInstallPlugins() {
 		$this->log_in_as_admin();
@@ -66,7 +66,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testInstallDownloadsPackageWhenUserCanInstallPlugins() {
 		$this->log_in_as_admin();
@@ -80,7 +80,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testActivateStillWorksWhenUserCannotInstallPlugins() {
 		$this->log_in_as_admin();
@@ -92,7 +92,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testInstallIsRefusedForEditor() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
@@ -106,7 +106,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	/**
 	 * Map install_plugins to do_not_allow, as core does with DISALLOW_FILE_MODS.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string[] $caps Primitive capabilities.
 	 * @param string   $cap  Requested capability.
@@ -124,7 +124,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	/**
 	 * Record outgoing requests and stop them from reaching the network.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array|false|\WP_Error $response Short-circuit value.
 	 * @param array                 $args     Request arguments.
@@ -141,7 +141,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	/**
 	 * Return a wp_die handler that throws instead of exiting.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return callable
 	 */
@@ -150,7 +150,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param mixed $message Die message.
 	 *
@@ -161,7 +161,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	private function log_in_as_admin() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
@@ -170,7 +170,7 @@ class AddonInstallPermissionsTest extends WPUnitTestCase {
 	/**
 	 * Call an add-on request handler and return what it printed.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $method Handler method name.
 	 * @param string $plugin Value of the plugin parameter.

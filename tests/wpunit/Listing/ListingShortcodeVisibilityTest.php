@@ -21,7 +21,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	 * Form fields are only loaded once the plugin knows its db version, which is
 	 * read before the test install runs.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	protected function after_setup() {
 		$db_version = new \ReflectionProperty( 'WPBDP', '_db_version' );
@@ -30,7 +30,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		wp_set_current_user( 0 );
@@ -38,7 +38,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -52,7 +52,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider hiddenStatusProvider
 	 *
@@ -66,7 +66,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider hiddenStatusProvider
 	 *
@@ -81,7 +81,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testVisitorSeesPublishedListing() {
 		$listing = $this->create_listing( 'publish' );
@@ -93,7 +93,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	/**
 	 * The listing page itself already decided the viewer may see it.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testOwnerSeesOwnPrivateListingOnItsPage() {
 		$owner_id = $this->create_user( 'subscriber' );
@@ -106,7 +106,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdministratorSeesPendingListing() {
 		$listing = $this->create_listing( 'pending' );
@@ -116,7 +116,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testNonListingIdRendersNothing() {
 		$post_id = self::factory()->post->create( array( 'post_content' => 'not-a-listing-marker' ) );
@@ -125,7 +125,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string     $shortcode  Shortcode name and extra attributes.
 	 * @param int|string $id_or_slug Listing id or slug.
@@ -137,7 +137,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $status    Listing status.
 	 * @param int    $author_id Listing author.
@@ -168,7 +168,7 @@ class ListingShortcodeVisibilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $role User role.
 	 *

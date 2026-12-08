@@ -433,7 +433,7 @@ class WPBDP_Utils {
 	 * Check the file contents are an image type the site allows.
 	 * The client-sent type and file name are not trusted.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $file The uploaded file data, with `tmp_name` and `name`.
 	 *
@@ -518,7 +518,7 @@ class WPBDP_Utils {
 	 * The file is registered under its own temporary `$_FILES` key, so the stored
 	 * file is always the one that was validated.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $file      A single file array in the `$_FILES` format.
 	 * @param array $post_data Optional. Attachment post data overrides.

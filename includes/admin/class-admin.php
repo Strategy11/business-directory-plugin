@@ -848,7 +848,7 @@ if ( ! class_exists( 'WPBDP_Admin' ) ) {
 		/**
 		 * Save the front-end plan order from the Plans screen.
 		 *
-		 * @since x.x
+		 * @since 6.4.31
 		 *
 		 * @return void
 		 */
@@ -1588,7 +1588,7 @@ if ( ! class_exists( 'WPBDP_Admin' ) ) {
 		/**
 		 * Dismiss the server requirements notice for a week.
 		 *
-		 * @since x.x
+		 * @since 6.4.31
 		 *
 		 * @return void
 		 */

@@ -251,7 +251,7 @@ class WPBDP__Admin__Listing_Owner {
 	 *
 	 * Matches the rule WordPress core uses for the post author box.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return bool
 	 */

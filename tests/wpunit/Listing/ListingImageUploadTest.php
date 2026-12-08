@@ -35,7 +35,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	private $stored_names = array();
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -43,7 +43,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		remove_filter( 'wp_handle_upload_prefilter', array( $this, 'record_stored_file' ) );
@@ -63,7 +63,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testMediaUploadStoresTheFileItValidated() {
 		$image  = $this->make_file( 'listing.png', 'image/png', $this->get_png() );
@@ -85,7 +85,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testUploadWithFreeSlotIsStored() {
 		$listing = $this->create_listing_with_plan( 1 );
@@ -96,7 +96,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testImageLimitUsesStoredImages() {
 		$listing = $this->create_listing_with_plan( 1 );
@@ -111,7 +111,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testImageLimitCountsImagesPickedInTheForm() {
 		$listing = $this->create_listing_with_plan( 2 );
@@ -126,7 +126,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	 * Record the file WordPress is about to store, then stop the upload.
 	 * Test files are not real uploads, so WordPress would refuse them later anyway.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $file File data.
 	 *
@@ -139,7 +139,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $listing_id   Listing ID.
 	 * @param int $images_count Image count sent by the form.
@@ -179,7 +179,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return callable
 	 */
@@ -188,7 +188,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param mixed $message Die message.
 	 *
@@ -201,7 +201,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	/**
 	 * Create a listing owned by an administrator, on a plan with the given image limit.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $image_limit Images allowed by the plan.
 	 *
@@ -239,7 +239,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $listing_id Listing ID.
 	 *
@@ -261,7 +261,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $name     Client file name.
 	 * @param string $type     Client mime type.
@@ -285,7 +285,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return string A 1x1 PNG.
 	 */

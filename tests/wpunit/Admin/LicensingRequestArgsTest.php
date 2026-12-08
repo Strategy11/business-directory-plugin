@@ -35,7 +35,7 @@ class LicensingRequestArgsTest extends WPUnitTestCase {
 	private $response_body = '{}';
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	protected function after_setup() {
 		$this->requests      = array();
@@ -44,7 +44,7 @@ class LicensingRequestArgsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		remove_filter( 'pre_http_request', array( $this, 'capture_http_request' ), 10 );
@@ -52,7 +52,7 @@ class LicensingRequestArgsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testLicenseRequestVerifiesCertificate() {
 		$this->call_private( new WPBDP_Licensing(), 'license_request', array( WPBDP_Licensing::STORE_URL . '?edd_action=check_license' ) );
@@ -61,7 +61,7 @@ class LicensingRequestArgsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testBatchVersionRequestVerifiesCertificate() {
 		$this->response_body = '[]';
@@ -81,7 +81,7 @@ class LicensingRequestArgsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testThemePackageLookupVerifiesCertificate() {
 		if ( ! class_exists( 'WPBDP_Themes_Admin' ) ) {
@@ -90,7 +90,7 @@ class LicensingRequestArgsTest extends WPUnitTestCase {
 
 		$themes_api = new class() {
 			/**
-			 * @since x.x
+			 * @since 6.4.31
 			 *
 			 * @param string $theme_id Theme ID.
 			 *
@@ -116,7 +116,7 @@ class LicensingRequestArgsTest extends WPUnitTestCase {
 	/**
 	 * Record request arguments and answer without touching the network.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array|false|\WP_Error $response Short-circuit value.
 	 * @param array                 $args     Request arguments.
@@ -140,7 +140,7 @@ class LicensingRequestArgsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	private function assert_requests_verify_certificate() {
 		$this->assertNotEmpty( $this->requests, 'No request was made.' );
@@ -152,7 +152,7 @@ class LicensingRequestArgsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param object $instance Object to call the method on.
 	 * @param string $method   Private method name.

@@ -268,7 +268,7 @@ class WPBDP__Views__Submit_Listing extends WPBDP__Authenticated_Listing_View {
 	 * The first page load needs no nonce, so cached pages keep working.
 	 * Logged-out visitors all share the same nonce, so it isn't checked for them.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return bool
 	 */
@@ -285,7 +285,7 @@ class WPBDP__Views__Submit_Listing extends WPBDP__Authenticated_Listing_View {
 	/**
 	 * Whether the request posts anything beyond the AJAX routing keys used to load the form.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return bool
 	 */

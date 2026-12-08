@@ -57,7 +57,7 @@ final class WPBDP {
 	}
 
 	private function setup_constants() {
-		define( 'WPBDP_VERSION', '6.4.30' );
+		define( 'WPBDP_VERSION', '6.4.31' );
 
 		define( 'WPBDP_PATH', wp_normalize_path( plugin_dir_path( WPBDP_PLUGIN_FILE ) ) );
 		define( 'WPBDP_INC', trailingslashit( WPBDP_PATH . 'includes' ) );
@@ -817,7 +817,7 @@ final class WPBDP {
 	 *
 	 * Images the listing already has don't use a new slot. Listings without a plan aren't limited.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int[] $image_ids  Attachment IDs.
 	 * @param int   $listing_id Listing ID.
@@ -859,7 +859,7 @@ final class WPBDP {
 	/**
 	 * Get every image of a listing, without the 50 image cap of WPBDP_Listing::get_images().
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $listing_id Listing ID.
 	 *

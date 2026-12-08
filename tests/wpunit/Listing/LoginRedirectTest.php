@@ -31,7 +31,7 @@ class LoginRedirectTest extends WPUnitTestCase {
 	/**
 	 * Load the view and stop redirects before they exit.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	protected function after_setup() {
 		require_once WPBDP_INC . 'controllers/pages/class-login.php';
@@ -60,7 +60,7 @@ class LoginRedirectTest extends WPUnitTestCase {
 	/**
 	 * Remove the test filters and reset the request.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		remove_filter( 'wp_redirect', array( $this, 'stop_redirect' ) );
@@ -75,7 +75,7 @@ class LoginRedirectTest extends WPUnitTestCase {
 	/**
 	 * Use the page created for this test as the directory page.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return int
 	 */
@@ -86,7 +86,7 @@ class LoginRedirectTest extends WPUnitTestCase {
 	/**
 	 * Throw the redirect location so the test can read it.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $location Redirect location.
 	 *
@@ -99,7 +99,7 @@ class LoginRedirectTest extends WPUnitTestCase {
 	/**
 	 * Requested redirect targets and whether they belong to the site.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -117,7 +117,7 @@ class LoginRedirectTest extends WPUnitTestCase {
 	 *
 	 * @dataProvider redirectTargetProvider
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $redirect_to Requested target.
 	 * @param bool   $is_local    Whether the target is on the site.
@@ -152,7 +152,7 @@ class LoginRedirectTest extends WPUnitTestCase {
 	 *
 	 * @dataProvider redirectTargetProvider
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $redirect_to Requested target.
 	 * @param bool   $is_local    Whether the target is on the site.
@@ -167,7 +167,7 @@ class LoginRedirectTest extends WPUnitTestCase {
 	/**
 	 * The custom login page receives a same-site return address only.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testCustomLoginUrlGetsSameSiteRedirect() {
 		wpbdp_set_option( 'login-url', 'https://sso.example.com/login' );
@@ -183,7 +183,7 @@ class LoginRedirectTest extends WPUnitTestCase {
 	/**
 	 * Set the login request parameters.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $args Request parameters.
 	 */
@@ -197,7 +197,7 @@ class LoginRedirectTest extends WPUnitTestCase {
 	/**
 	 * Run the login view and return the redirect location.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return string
 	 */
@@ -216,7 +216,7 @@ class LoginRedirectTest extends WPUnitTestCase {
 	/**
 	 * Check the redirect stays on the site and goes where expected.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $redirect_to Requested target.
 	 * @param bool   $is_local    Whether the target is on the site.

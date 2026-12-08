@@ -29,7 +29,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	 * Form fields are only loaded once the plugin knows its db version, which is
 	 * read before the test install runs.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	protected function after_setup() {
 		$db_version = new \ReflectionProperty( 'WPBDP', '_db_version' );
@@ -54,7 +54,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		remove_shortcode( 'wpbdp_test_marker' );
@@ -63,7 +63,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testListingShortcodeStaysInertByDefault() {
 		$content = 'before [wpbdp_test_marker] after';
@@ -76,7 +76,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -88,7 +88,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider allowedSettingsProvider
 	 *
@@ -104,7 +104,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testNonListingContentIsUnchanged() {
 		$content = 'before [wpbdp_test_marker] after';
@@ -114,7 +114,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testShortcodeNotFromListingContentIsUnchanged() {
 		$this->go_to_listing( 'listing description' );
@@ -124,7 +124,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testDoubleBracketShortcodeIsUnchanged() {
 		$content = 'literal [[wpbdp_test_marker]]';
@@ -136,7 +136,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	/**
 	 * A fresh instance, since the field settings are cached per instance.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $content Content to filter.
 	 *
@@ -147,7 +147,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $content Listing content.
 	 */
@@ -166,7 +166,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param bool $allow_shortcodes Description field allow_shortcodes setting.
 	 * @param bool $allow_filters    Description field allow_filters setting.
@@ -179,7 +179,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return \WPBDP_Form_Field
 	 */

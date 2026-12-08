@@ -21,7 +21,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	protected $tester;
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public static function setUpBeforeClass(): void {
 		parent::setUpBeforeClass();
@@ -32,7 +32,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		$_GET     = array();
@@ -45,7 +45,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -58,7 +58,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider notAdminRolesProvider
 	 *
@@ -75,7 +75,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdminCanClearPaymentHistory() {
 		$listing_id = $this->create_listing_with_payment( $this->create_user( 'contributor' ) );
@@ -88,7 +88,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider notAdminRolesProvider
 	 *
@@ -104,7 +104,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdminCanChangePlanOrder() {
 		wpbdp_set_option( 'fee-order', $this->plan_order( 'label' ) );
@@ -116,7 +116,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider notAdminRolesProvider
 	 *
@@ -132,7 +132,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdminCanAcceptOnboardingTracking() {
 		wpbdp_set_option( 'tracking-on', false );
@@ -144,7 +144,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider notAdminRolesProvider
 	 *
@@ -158,7 +158,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdminCanDismissServerRequirementsNotice() {
 		wp_set_current_user( $this->create_user( 'administrator' ) );
@@ -168,7 +168,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $listing_id Listing ID.
 	 *
@@ -192,7 +192,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $order Plan order option.
 	 *
@@ -215,7 +215,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return void
 	 */
@@ -239,7 +239,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	/**
 	 * Dismiss a notice the way the notice's dismiss button does.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $notice_id Dismissible notice ID.
 	 *
@@ -269,7 +269,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	/**
 	 * Run an AJAX callback and return its output, turning wp_die() into an exception.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param callable $callback AJAX method.
 	 *
@@ -295,7 +295,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return callable
 	 */
@@ -304,7 +304,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param mixed $message Die message.
 	 *
@@ -317,7 +317,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	/**
 	 * Keep the onboarding consent from calling the remote feedback endpoint.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -335,7 +335,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return WPBDP_Admin
 	 */
@@ -344,7 +344,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $method Order method.
 	 *
@@ -358,7 +358,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $values Request values.
 	 *
@@ -371,7 +371,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $role User role.
 	 *
@@ -386,7 +386,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $author_id Listing author.
 	 *
@@ -422,7 +422,7 @@ class AdminAjaxSettingsCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $listing_id Listing ID.
 	 *

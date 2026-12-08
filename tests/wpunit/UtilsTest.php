@@ -23,7 +23,7 @@ class UtilsTest extends \Codeception\Test\Unit {
 	/**
 	 * Remove files created during the test.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return void
 	 */
@@ -59,7 +59,7 @@ class UtilsTest extends \Codeception\Test\Unit {
 	/**
 	 * A real image passes the image upload check.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return void
 	 */
@@ -77,7 +77,7 @@ class UtilsTest extends \Codeception\Test\Unit {
 	/**
 	 * Audio files are rejected by image uploads, even though WordPress allows them.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return void
 	 */
@@ -95,7 +95,7 @@ class UtilsTest extends \Codeception\Test\Unit {
 	/**
 	 * A text file with an image extension is rejected.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return void
 	 */
@@ -108,7 +108,7 @@ class UtilsTest extends \Codeception\Test\Unit {
 	/**
 	 * Write a temp file and send it through an image upload, as the image fields do.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $name     File name.
 	 * @param string $contents File contents.

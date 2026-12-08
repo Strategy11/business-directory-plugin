@@ -19,7 +19,7 @@ class CsvImportUserAutocompleteTest extends WPUnitTestCase {
 	protected $tester;
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	protected function after_setup() {
 		if ( ! class_exists( 'WPBDP_CSVImportAdmin' ) ) {
@@ -28,7 +28,7 @@ class CsvImportUserAutocompleteTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		$_GET     = array();
@@ -38,7 +38,7 @@ class CsvImportUserAutocompleteTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -50,7 +50,7 @@ class CsvImportUserAutocompleteTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider scriptProvider
 	 *
@@ -63,7 +63,7 @@ class CsvImportUserAutocompleteTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAutocompleteRepliesWithUsersForTheGlobalNonce() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
@@ -84,7 +84,7 @@ class CsvImportUserAutocompleteTest extends WPUnitTestCase {
 	/**
 	 * Read the nonce the admin script gets as wpbdp_global.nonce.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return string
 	 */
@@ -99,7 +99,7 @@ class CsvImportUserAutocompleteTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return string
 	 */
@@ -121,7 +121,7 @@ class CsvImportUserAutocompleteTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return callable
 	 */
@@ -130,7 +130,7 @@ class CsvImportUserAutocompleteTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param mixed $message Die message.
 	 *

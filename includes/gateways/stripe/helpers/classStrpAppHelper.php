@@ -95,7 +95,7 @@ class WPBDPStrpAppHelper {
 	/**
 	 * Convert an amount to the smallest currency unit Stripe expects.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param float  $amount   Amount to be formatted.
 	 * @param string $currency Currency code.
