@@ -88,6 +88,26 @@ final class WPBDP_Listing_Image {
 	}
 
 	/**
+	 * Escape an image caption for the title attribute of a ThickBox link.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $caption Image caption.
+	 *
+	 * @return string
+	 */
+	public static function esc_lightbox_title( $caption ) {
+		$charset = get_option( 'blog_charset' );
+		$caption = html_entity_decode( (string) $caption, ENT_QUOTES, $charset );
+
+		// ThickBox inserts the decoded title as HTML, so escape once for ThickBox and once for the attribute.
+		// esc_attr() would skip existing entities and let encoded markup through.
+		$caption = htmlspecialchars( $caption, ENT_QUOTES | ENT_SUBSTITUTE, $charset );
+
+		return htmlspecialchars( $caption, ENT_QUOTES | ENT_SUBSTITUTE, $charset );
+	}
+
+	/**
 	 * Whether an attachment may be attached to a listing from the Media Library.
 	 *
 	 * @since 6.4.28
