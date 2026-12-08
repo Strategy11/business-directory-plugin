@@ -222,7 +222,6 @@ Yes, with one restriction: do not "network activate" the plugin, since that woul
 
 == Changelog ==
 = 6.4.31 =
-* Enhancement: Upgrade links now open in a new tab
 * Enhancement: Listing's current plan displays on the renewal page
 * Enhancement: Add-on install and activation errors now show readable messages
 * Enhancement: Core's cache now used for the global stylesheet
