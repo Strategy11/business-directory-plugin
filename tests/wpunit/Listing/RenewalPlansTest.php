@@ -29,7 +29,7 @@ class RenewalPlansTest extends WPUnitTestCase {
 	private $categories = array();
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	protected function after_setup() {
 		global $wpdb;
@@ -46,7 +46,7 @@ class RenewalPlansTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testCurrentPlanIsOfferedWhenNoPlanCoversAllCategories() {
 		$artist  = $this->create_plan( array( 'artists' ) );
@@ -59,7 +59,7 @@ class RenewalPlansTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testPlansCoveringTheCategoriesAreStillOffered() {
 		$artist      = $this->create_plan( array( 'artists' ) );
@@ -73,7 +73,7 @@ class RenewalPlansTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testDisabledCurrentPlanIsNotOffered() {
 		$retired = $this->create_plan( array( 'artists' ), array( 'enabled' => 0 ) );
@@ -84,7 +84,7 @@ class RenewalPlansTest extends WPUnitTestCase {
 	/**
 	 * Variable pricing charges nothing for unsupported categories, so that plan would renew for free.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testVariableCurrentPlanMissingACategoryIsNotOffered() {
 		$variable = $this->create_plan(
@@ -101,7 +101,7 @@ class RenewalPlansTest extends WPUnitTestCase {
 	/**
 	 * Get the IDs of the plans offered when renewing a listing.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int   $plan_id    The listing's current plan.
 	 * @param array $categories Category names the listing is in.
@@ -137,7 +137,7 @@ class RenewalPlansTest extends WPUnitTestCase {
 	/**
 	 * Create a free plan restricted to some categories.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $categories Category names the plan supports.
 	 * @param array $data       Plan data to override.

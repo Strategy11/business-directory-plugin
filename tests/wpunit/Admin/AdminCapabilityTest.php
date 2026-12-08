@@ -24,7 +24,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	protected $tester;
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public static function setUpBeforeClass(): void {
 		parent::setUpBeforeClass();
@@ -37,7 +37,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		$_GET     = array();
@@ -48,7 +48,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -61,7 +61,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider notAdminRolesProvider
 	 *
@@ -77,7 +77,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdminCanAddPaymentNote() {
 		$payment_id = $this->create_payment();
@@ -89,7 +89,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider notAdminRolesProvider
 	 *
@@ -105,7 +105,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdminCanDeletePaymentNote() {
 		$note = $this->create_payment_note( 123 );
@@ -117,7 +117,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider notAdminRolesProvider
 	 *
@@ -133,7 +133,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdminCanUpdatePlanListings() {
 		$plan = $this->set_plan_listings_images( 99 );
@@ -145,7 +145,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider notAdminRolesProvider
 	 *
@@ -161,7 +161,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdminCanSearchUsersForCsvImport() {
 		$this->create_user( 'subscriber', 'csv-lookup-target@example.com' );
@@ -173,7 +173,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -187,7 +187,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider listingOwnerRolesProvider
 	 *
@@ -212,7 +212,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testDebugPageRequiresManageOptions() {
 		global $submenu, $current_screen;
@@ -240,7 +240,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $payment_id Payment ID.
 	 *
@@ -263,7 +263,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $payment_id Payment ID.
 	 * @param int $note_id    Log ID.
@@ -287,7 +287,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $plan_id Plan ID.
 	 *
@@ -309,7 +309,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $term Search term.
 	 *
@@ -331,7 +331,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int    $listing_id Listing ID.
 	 * @param string $term       Search term.
@@ -362,7 +362,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	/**
 	 * Run an AJAX callback and return its output, turning wp_die() into an exception.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param callable $callback AJAX method.
 	 *
@@ -388,7 +388,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return callable
 	 */
@@ -397,7 +397,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param mixed $message Die message.
 	 *
@@ -408,7 +408,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $values Request values.
 	 *
@@ -421,7 +421,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $role  User role.
 	 * @param string $email Optional email.
@@ -441,7 +441,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $author_id Listing author.
 	 *
@@ -458,7 +458,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return int
 	 */
@@ -486,7 +486,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $payment_id Payment ID.
 	 *
@@ -507,7 +507,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $payment_id Payment ID.
 	 *
@@ -525,7 +525,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	/**
 	 * Give the free plan's listings an image limit that differs from the plan's.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $images Image limit to store on the listings.
 	 *
@@ -546,7 +546,7 @@ class AdminCapabilityTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $plan_id Plan ID.
 	 * @param int $images  Image limit.

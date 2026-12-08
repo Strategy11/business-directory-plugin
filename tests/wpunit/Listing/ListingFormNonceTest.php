@@ -29,7 +29,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	private $main_page_id = 0;
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	protected function after_setup() {
 		$this->main_page_id = self::factory()->post->create(
@@ -42,7 +42,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		remove_filter( 'wpbdp_get_page_ids', array( $this, 'filter_main_page_ids' ), 10 );
@@ -54,7 +54,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testEditPostWithoutNonceIsNotProcessed() {
 		$owner_id   = $this->create_user( 'subscriber' );
@@ -68,7 +68,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testEditPostWithNonceIsProcessed() {
 		$owner_id   = $this->create_user( 'subscriber' );
@@ -81,7 +81,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testFormLoadWithoutPostedDataNeedsNoNonce() {
 		wp_set_current_user( $this->create_user( 'subscriber' ) );
@@ -98,7 +98,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testGuestPostNeedsNoNonce() {
 		$_POST    = array( 'save_listing' => '1' );
@@ -110,7 +110,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testCancelRenewalWithoutNonceKeepsListing() {
 		$owner_id   = $this->create_user( 'subscriber' );
@@ -124,7 +124,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testCancelRenewalWithNonceRemovesListing() {
 		$owner_id   = $this->create_user( 'subscriber' );
@@ -137,7 +137,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testPlanToggleWithoutNonceKeepsPlan() {
 		$plan = $this->create_plan();
@@ -154,7 +154,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testPlanToggleWithNonceDisablesPlan() {
 		$plan = $this->create_plan();
@@ -168,7 +168,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	/**
 	 * Point BD at the test's main directory page.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array|null $page_ids Page IDs found.
 	 * @param string     $page     Page name.
@@ -182,7 +182,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	/**
 	 * Post the front-end edit form for a listing.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int    $listing_id Listing ID.
 	 * @param string $nonce      Nonce to send, or an empty string for none.
@@ -206,7 +206,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	/**
 	 * Run the submit listing view.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param bool $editing Whether the edit view is used.
 	 *
@@ -227,7 +227,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	/**
 	 * Post "Do not renew my listing" for a listing.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int    $listing_id Listing ID.
 	 * @param string $nonce      Nonce to send, or an empty string for none.
@@ -258,7 +258,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	/**
 	 * Run the plan enable/disable admin action.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int    $plan_id Plan ID.
 	 * @param string $nonce   Nonce to send, or an empty string for none.
@@ -282,7 +282,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 		// Skip rendering the plans screen after the change; it needs a full admin request.
 		$controller = new class() extends WPBDP__Admin__Fees {
 			/**
-			 * @since x.x
+			 * @since 6.4.31
 			 *
 			 * @param string $view_or_url View or URL.
 			 *
@@ -303,7 +303,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	/**
 	 * Return printed and returned output of a callback.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param callable $callback Callback to run.
 	 *
@@ -327,7 +327,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	/**
 	 * Stop a redirect before headers are sent, so the request ends inside the test.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $location Redirect URL.
 	 *
@@ -338,7 +338,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $role User role.
 	 *
@@ -349,7 +349,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $author_id Listing author.
 	 *
@@ -373,7 +373,7 @@ class ListingFormNonceTest extends WPUnitTestCase {
 	/**
 	 * Create an enabled plan next to the free one, so it can be disabled.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return WPBDP__Fee_Plan
 	 */

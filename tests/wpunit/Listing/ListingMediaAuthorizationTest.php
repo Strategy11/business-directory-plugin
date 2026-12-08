@@ -228,7 +228,7 @@ class ListingMediaAuthorizationTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdminListingSaveIgnoresImageFromAnotherListing() {
 		$admin_id         = $this->get_or_create_user( 'administrator', 'media-admin@example.com' );
@@ -262,7 +262,7 @@ class ListingMediaAuthorizationTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdminListingSaveDoesNotMoveImageListedInImageMeta() {
 		$admin_id         = $this->get_or_create_user( 'administrator', 'media-admin@example.com' );
@@ -280,7 +280,7 @@ class ListingMediaAuthorizationTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testAdminListingSaveUsesOwnUnattachedImageAsThumbnail() {
 		$admin_id   = $this->get_or_create_user( 'administrator', 'media-admin@example.com' );
@@ -308,7 +308,7 @@ class ListingMediaAuthorizationTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testListingFormImagesStepIgnoresImageFromAnotherListing() {
 		$admin_id         = $this->get_or_create_user( 'administrator', 'media-admin@example.com' );
@@ -338,7 +338,7 @@ class ListingMediaAuthorizationTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testListingFormImagesStepSkipsSavedForeignThumbnail() {
 		$admin_id         = $this->get_or_create_user( 'administrator', 'media-admin@example.com' );
@@ -366,7 +366,7 @@ class ListingMediaAuthorizationTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testListingFormImagesStepSetsOwnImageAsThumbnail() {
 		$author_id  = $this->get_or_create_user( 'author', 'media-author@example.com' );
@@ -452,7 +452,7 @@ class ListingMediaAuthorizationTest extends WPUnitTestCase {
 	/**
 	 * Run the wp-admin listing field save with the given image data.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int   $listing_id Listing ID.
 	 * @param array $post_data  Image fields to post.
@@ -478,7 +478,7 @@ class ListingMediaAuthorizationTest extends WPUnitTestCase {
 	/**
 	 * Run the images step of the listing form with the given image data.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int   $listing_id Listing ID.
 	 * @param array $post_data  Image fields to post.

@@ -22,7 +22,7 @@ class ListingThumbnailImagesTest extends WPUnitTestCase {
 	protected $tester;
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		$_POST    = array();
@@ -31,7 +31,7 @@ class ListingThumbnailImagesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testSortedImageIdsKeepEveryImageWhenThumbnailIsNotAListingImage() {
 		$fixture = $this->create_listing_with_images();
@@ -43,7 +43,7 @@ class ListingThumbnailImagesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testSortedImageObjectsKeepEveryImageWhenThumbnailIsNotAListingImage() {
 		$fixture = $this->create_listing_with_images();
@@ -57,7 +57,7 @@ class ListingThumbnailImagesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testThumbnailThatIsAListingImageIsListedFirst() {
 		$fixture = $this->create_listing_with_images();
@@ -70,7 +70,7 @@ class ListingThumbnailImagesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testImagesStepSavesEveryCaptionWhenThumbnailIsNotAListingImage() {
 		$fixture = $this->create_listing_with_images();
@@ -92,7 +92,7 @@ class ListingThumbnailImagesTest extends WPUnitTestCase {
 	/**
 	 * Run the images step of the submit form for a listing.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $listing_id Listing ID.
 	 *
@@ -125,7 +125,7 @@ class ListingThumbnailImagesTest extends WPUnitTestCase {
 	 * Create a listing with two images (weights 1 and 5) and one image that
 	 * isn't attached to it.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -155,7 +155,7 @@ class ListingThumbnailImagesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return \WPBDP__Fee_Plan
 	 */
@@ -176,7 +176,7 @@ class ListingThumbnailImagesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $parent_id Parent post ID.
 	 *
@@ -211,7 +211,7 @@ class ListingThumbnailImagesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return string
 	 */

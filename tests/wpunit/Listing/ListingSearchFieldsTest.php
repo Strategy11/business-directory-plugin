@@ -20,7 +20,7 @@ class ListingSearchFieldsTest extends WPUnitTestCase {
 	protected $tester;
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	protected function after_setup() {
 		require_once WPBDP_PATH . 'includes/helpers/class-listing-search.php';
@@ -28,7 +28,7 @@ class ListingSearchFieldsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -47,7 +47,7 @@ class ListingSearchFieldsTest extends WPUnitTestCase {
 	/**
 	 * @dataProvider field_provider
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string[] $display_flags Field display flags.
 	 * @param string[] $validators    Field validators.
@@ -60,7 +60,7 @@ class ListingSearchFieldsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function test_admin_keeps_admin_only_fields_but_not_email() {
 		wp_set_current_user( $this->factory()->user->create( array( 'role' => 'administrator' ) ) );
@@ -73,7 +73,7 @@ class ListingSearchFieldsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function test_unknown_field_is_ignored() {
 		$tree = WPBDP__Listing_Search::parse_request( array( 'listingfields' => array( 999999 => 'term' ) ) );
@@ -82,7 +82,7 @@ class ListingSearchFieldsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function test_ignored_field_does_not_filter_results() {
 		$public = $this->field( array( 'search' ) );
@@ -107,7 +107,7 @@ class ListingSearchFieldsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string[] $display_flags Field display flags.
 	 * @param string[] $validators    Field validators.
@@ -130,7 +130,7 @@ class ListingSearchFieldsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param WPBDP_Form_Field $field Field to search.
 	 * @param string           $term  Search term.
@@ -149,7 +149,7 @@ class ListingSearchFieldsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $values Field values keyed by field ID.
 	 *

@@ -11,7 +11,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Whether the Description field runs shortcodes. Null until checked.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @var bool|null
 	 */
@@ -30,7 +30,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Keep shortcodes in a listing's content from running when the Description field doesn't allow them.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $content Post content.
 	 *
@@ -59,7 +59,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Escape the brackets of a shortcode that comes from the listing's own content.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array  $shortcode       Shortcode regex match.
 	 * @param string $listing_content The listing's raw post content.
@@ -81,7 +81,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Check if the Description field runs shortcodes when the plugin displays it.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return bool
 	 */

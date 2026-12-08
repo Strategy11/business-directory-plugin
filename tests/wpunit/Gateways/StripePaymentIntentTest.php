@@ -29,7 +29,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	private $checkout_events = array();
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -38,7 +38,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		remove_filter( 'pre_http_request', array( $this, 'fake_connect_server' ), 10 );
@@ -46,7 +46,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @dataProvider payment_intent_provider
 	 *
@@ -89,7 +89,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -152,7 +152,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int    $amount   Amount in the smallest currency unit.
 	 * @param string $currency Currency code.
@@ -164,7 +164,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int    $amount_total Amount in the smallest currency unit.
 	 * @param string $currency     Currency code.
@@ -176,7 +176,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $args Payment amount, currency and optional discount.
 	 *
@@ -215,7 +215,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	/**
 	 * Run the payment_intent.succeeded handler for a payment intent.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param object $intent Payment intent object.
 	 *
@@ -236,7 +236,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	/**
 	 * Answer Stripe Connect requests locally.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array|false $response Short-circuit response.
 	 * @param array       $args     Request arguments.

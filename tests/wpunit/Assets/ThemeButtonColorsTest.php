@@ -26,7 +26,7 @@ class ThemeButtonColorsTest extends WPUnitTestCase {
 	private $theme_json = array();
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function setUp() : void {
 		parent::setUp();
@@ -39,7 +39,7 @@ class ThemeButtonColorsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown() : void {
 		remove_filter( 'wp_theme_json_data_theme', array( $this, 'filter_theme_json' ) );
@@ -49,7 +49,7 @@ class ThemeButtonColorsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param WP_Theme_JSON_Data $theme_json Theme data.
 	 *
@@ -60,7 +60,7 @@ class ThemeButtonColorsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return array
 	 */
@@ -113,7 +113,7 @@ class ThemeButtonColorsTest extends WPUnitTestCase {
 	/**
 	 * @dataProvider button_colors_provider
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $button_colors Button colors in theme.json.
 	 * @param array $palette       Palette defined by the theme.
@@ -132,7 +132,7 @@ class ThemeButtonColorsTest extends WPUnitTestCase {
 	/**
 	 * A custom primary color still wins over the theme colors.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testCustomPrimaryColorOverridesThemeColors() {
 		$this->set_theme_json( array( 'background' => 'var(--wp--preset--color--test-missing)' ), array() );
@@ -145,7 +145,7 @@ class ThemeButtonColorsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param array $button_colors Button colors.
 	 * @param array $palette       Palette.
@@ -160,7 +160,7 @@ class ThemeButtonColorsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param string $main_color Primary color setting.
 	 *
@@ -176,7 +176,7 @@ class ThemeButtonColorsTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	private function clean_theme_json_cache() {
 		if ( function_exists( 'wp_clean_theme_json_cache' ) ) {

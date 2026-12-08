@@ -122,7 +122,7 @@ class WPBDP__Views__Renew_Listing extends WPBDP__Authenticated_Listing_View {
 	 * Logged-out visitors reach this page with an access key from the request,
 	 * so the nonce isn't checked for them.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return bool
 	 */

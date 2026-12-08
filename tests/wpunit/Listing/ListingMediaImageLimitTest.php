@@ -20,7 +20,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	protected $tester;
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function tearDown(): void {
 		$_GET     = array();
@@ -31,7 +31,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testPickerRefusesImagesWhenThePlanHasNoFreeSlots() {
 		$admin_id   = $this->login_as_admin();
@@ -47,7 +47,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testPickerRefusesMoreImagesThanTheFreeSlots() {
 		$admin_id   = $this->login_as_admin();
@@ -65,7 +65,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testPickerAttachesImageWhenThePlanHasAFreeSlot() {
 		$admin_id   = $this->login_as_admin();
@@ -80,7 +80,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testSecondPickCountsTheImagesAttachedByTheFirst() {
 		$admin_id   = $this->login_as_admin();
@@ -98,7 +98,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testPickerCountsMoreThanFiftyImages() {
 		$admin_id   = $this->login_as_admin();
@@ -115,7 +115,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testPickingAnImageTheListingAlreadyHasDoesNotUseASlot() {
 		$admin_id   = $this->login_as_admin();
@@ -129,7 +129,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 */
 	public function testPickingAnImageTheListingAlreadyHasWorksWhenOverTheLimit() {
 		$admin_id   = $this->login_as_admin();
@@ -143,7 +143,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return int
 	 */
@@ -155,7 +155,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $images Image slots in the plan.
 	 *
@@ -189,7 +189,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int       $listing_id Listing ID.
 	 * @param int|int[] $image_ids  Attachment ID or IDs.
@@ -226,7 +226,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return callable
 	 */
@@ -235,7 +235,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param mixed $message Die message.
 	 *
@@ -246,7 +246,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $author_id Attachment author.
 	 * @param int $parent_id Parent post ID.
@@ -283,7 +283,7 @@ class ListingMediaImageLimitTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @return string
 	 */

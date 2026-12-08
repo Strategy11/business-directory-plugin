@@ -329,7 +329,7 @@ class WPBDP__Listing_Search {
 	 * Fields not available in the search form are only allowed when their
 	 * values are already shown on listings.
 	 *
-	 * @since x.x
+	 * @since 6.4.31
 	 *
 	 * @param int $field_id The form field ID.
 	 *
