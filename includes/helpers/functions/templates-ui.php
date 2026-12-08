@@ -643,8 +643,11 @@ function wpbdp_thumbnail_html( $args ) {
 		);
 	}
 
+	$title = esc_attr( $args['image_title'] );
+
 	if ( $args['link'] === 'picture' ) {
 		$extra = 'data-lightbox="wpbdpgal" rel="wpbdpgal"';
+		$title = WPBDP_Listing_Image::esc_lightbox_title( $args['image_title'] );
 	} elseif ( $args['listing_link_in_new_tab'] === '_blank' ) {
 		$extra = 'rel="noopener noreferrer"';
 	} else {
@@ -656,7 +659,7 @@ function wpbdp_thumbnail_html( $args ) {
 		esc_url( $image_link ),
 		esc_attr( $args['listing_link_in_new_tab'] ),
 		esc_attr( $args['link'] == 'picture' ? 'thickbox' : '' ),
-		esc_attr( $args['image_title'] ),
+		$title,
 		$extra,
 		$image_img
 	);

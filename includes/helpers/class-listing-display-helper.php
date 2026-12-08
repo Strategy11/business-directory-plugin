@@ -344,7 +344,7 @@ class WPBDP_Listing_Display_Helper {
 			$image->html   = sprintf(
 				'<a href="%s" class="thickbox" data-lightbox="wpbdpgal" rel="wpbdpgal" target="_blank" rel="noopener" title="%s">%s</a>',
 				esc_url( $image->url ),
-				esc_attr( get_post_meta( $img_id, '_wpbdp_image_caption', true ) ),
+				WPBDP_Listing_Image::esc_lightbox_title( $image_caption ),
 				wp_get_attachment_image(
 					$image->id,
 					'wpbdp-thumb',
