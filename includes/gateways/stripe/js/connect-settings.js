@@ -1,3 +1,4 @@
+/* global wpbdpStrpConnect */
 ( function() {
 	function setupStripeConnectListener() {
 		onclickPreventDefault( '#wpbdp_disconnect_stripe', handleStripeDisconnectClick );
@@ -11,7 +12,8 @@
 		if ( null !== container ) {
 			postAjax(
 				{
-					action: 'wpbdp_strp_connect_get_settings_button'
+					action: 'wpbdp_strp_connect_get_settings_button',
+					nonce: wpbdpStrpConnect.nonce,
 				},
 				function( data ) {
 					container.innerHTML = data.html;
@@ -91,7 +93,7 @@
 		const data = {
 			action: action,
 			testMode: testMode,
-			nonce: wpbdp_global.nonce
+			nonce: wpbdpStrpConnect.nonce,
 		};
 		postAjax( data, success, fail );
 	}

@@ -15,12 +15,21 @@ class WPBDPStrpConnectHelper {
 	public static $latest_error_from_stripe_connect;
 
 	/**
+	 * Nonce action for requests sent from the Stripe Connect settings screen.
+	 *
+	 * @since x.x
+	 *
+	 * @var string
+	 */
+	const SETTINGS_NONCE = 'wpbdp_strp_connect_settings';
+
+	/**
 	 * @return void
 	 */
 	public static function check_for_stripe_connect_webhooks() {
 		if ( wp_doing_ajax() ) {
 			self::check_for_stripe_connect_ajax_actions();
-		} elseif ( self::user_landed_on_the_oauth_return_url() && wpbdp_user_can_access_backend() ) {
+		} elseif ( self::user_landed_on_the_oauth_return_url() && wpbdp_user_is_admin() ) {
 			self::redirect_oauth();
 		}
 	}
@@ -34,22 +43,35 @@ class WPBDPStrpConnectHelper {
 
 		if ( ! $action || 0 !== strpos( $action, $prefix ) ) {
 			if ( 'wpbdp_strp_connect_get_settings_button' === $action ) {
-				WPBDP_App_Helper::permission_check( wpbdp_backend_minimum_role() );
+				self::verify_settings_request();
 				self::render_settings();
 			}
 			return;
 		}
 
-		WPBDP_App_Helper::permission_check( wpbdp_backend_minimum_role() );
+		self::verify_settings_request();
 
 		$action   = str_replace( $prefix, '', $action );
 		$function = 'handle_' . $action;
 
-		if ( ! is_callable( self::class . '::' . $function ) || ! check_admin_referer( 'wpbdp_ajax', 'nonce' ) ) {
+		if ( ! is_callable( self::class . '::' . $function ) ) {
 			wp_send_json_error();
 		}
 
 		self::$function();
+	}
+
+	/**
+	 * Send a JSON error unless an administrator sent the request from the Stripe settings screen.
+	 *
+	 * @since x.x
+	 *
+	 * @return void
+	 */
+	private static function verify_settings_request() {
+		if ( ! wpbdp_user_is_admin() || ! check_ajax_referer( self::SETTINGS_NONCE, 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to do that.', 'business-directory-plugin' ) ) );
+		}
 	}
 
 	/**
@@ -571,6 +593,7 @@ class WPBDPStrpConnectHelper {
 	private static function register_settings_scripts() {
 		wp_register_script( 'wpbdp_stripe_settings', WPBDP_App_Helper::plugin_url() . 'includes/gateways/stripe/js/connect-settings.js', array( 'wpbdp-admin-js' ), WPBDP_VERSION, true );
 		wp_enqueue_script( 'wpbdp_stripe_settings' );
+		wp_localize_script( 'wpbdp_stripe_settings', 'wpbdpStrpConnect', array( 'nonce' => wp_create_nonce( self::SETTINGS_NONCE ) ) );
 	}
 
 	/**
