@@ -95,3 +95,15 @@ npm run format          # Auto-fix all linters in parallel
 - Do not run build commands (`npm run build`, `grunt`, `webpack`) unless explicitly asked.
 - Keep changes minimal and focused. Do not refactor unrelated code.
 - Use descriptive names instead of comments. Only add comments for complex logic.
+
+## Stripe Connect
+
+The Stripe gateway in `includes/gateways/stripe/` never calls Stripe directly. Every request goes through the Stripe Connect server ([Strategy11/formidable-stripe-connect](https://github.com/Strategy11/formidable-stripe-connect), usually checked out next to this plugin as `../formidable-stripe-connect`). That server returns trimmed copies of Stripe objects, not the full objects.
+
+Before any change to the Stripe gateway, check it against the Connect server code:
+
+- For each `WPBDPStrpConnectHelper` call you add or change, read the matching `validate_stripe_<action>()` in `controllers/FrmStrpConnectAuthenticationController.php` and confirm it accepts what you send and returns what you read.
+- For event data, confirm every field you read is in the allow-list in `filter_event()`. Fields missing there arrive empty (for example, a Checkout session has no `amount_total`).
+- In tests, build events and objects in the shape the Connect server sends, not in the shape of the full Stripe API object.
+- If the change needs a field or endpoint the server doesn't provide, say so in the PR. The server change must be deployed before this plugin relies on it, and the plugin needs a fallback for when the field is missing.
+- If the Connect server code isn't available, say so in the PR instead of assuming what it returns.

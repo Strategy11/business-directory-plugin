@@ -496,16 +496,17 @@ class WPBDPStrpEventsController {
 	 * @return array{0: int, 1: string} Amount in the smallest currency unit and lowercase currency code.
 	 */
 	private function get_paid_amount() {
-		if ( ! $this->checkout_session ) {
-			return $this->amount_and_currency( $this->invoice->amount_received ?? 0, $this->invoice->currency ?? '' );
-		}
-
 		$conversion = $this->checkout_session->currency_conversion ?? null;
 		if ( isset( $conversion->amount_total, $conversion->source_currency ) ) {
 			return $this->amount_and_currency( $conversion->amount_total, $conversion->source_currency );
 		}
 
-		return $this->amount_and_currency( $this->checkout_session->amount_total ?? 0, $this->checkout_session->currency ?? '' );
+		if ( isset( $this->checkout_session->amount_total ) ) {
+			return $this->amount_and_currency( $this->checkout_session->amount_total, $this->checkout_session->currency ?? '' );
+		}
+
+		// No session, or the Connect server didn't send the session amount.
+		return $this->amount_and_currency( $this->invoice->amount_received ?? 0, $this->invoice->currency ?? '' );
 	}
 
 	/**

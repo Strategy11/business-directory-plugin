@@ -234,6 +234,8 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 			'intent for more than the payment total' => array( $usd_100, $this->intent( 20000 ), array(), 'completed' ),
 			'session for the payment total'          => array( $usd_100, $this->intent( 10000 ), $this->session( 10000 ), 'completed' ),
 			'session for less than the payment total' => array( $usd_100, $this->intent( 100 ), $this->session( 100 ), 'pending' ),
+			'session without an amount'              => array( $usd_100, $this->intent( 10000 ), $this->session_without_amount(), 'completed' ),
+			'session without an amount, underpaid'   => array( $usd_100, $this->intent( 100 ), $this->session_without_amount(), 'pending' ),
 			'session with a currency conversion'     => array(
 				$usd_100,
 				$this->intent( 9200, 'eur' ),
@@ -301,6 +303,22 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	 */
 	private function session( $amount_total, $currency = 'usd' ) {
 		return compact( 'amount_total', 'currency' );
+	}
+
+	/**
+	 * A Checkout session shaped like the Connect server's filtered event, which has no amount_total.
+	 *
+	 * @since x.x
+	 *
+	 * @return array
+	 */
+	private function session_without_amount() {
+		return array(
+			'id'       => 'cs_test',
+			'object'   => 'checkout.session',
+			'currency' => 'usd',
+			'status'   => 'complete',
+		);
 	}
 
 	/**
