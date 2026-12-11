@@ -89,6 +89,134 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	}
 
 	/**
+	 * An intent charged in the customer's currency, with no Checkout session found yet,
+	 * is retried instead of being left pending for good.
+	 *
+	 * @since x.x
+	 */
+	public function testAdaptivePricingIntentWithoutSessionIsRetried() {
+		$payment = $this->create_payment(
+			array(
+				'amount'   => 10,
+				'currency' => 'USD',
+			)
+		);
+		$intent  = $this->intent_object( $payment, $this->intent( 4600, 'ron' ) );
+
+		$this->assertFalse( $this->process_payment_intent( $intent ) );
+		$this->assertFalse( $this->process_payment_intent( $intent ) );
+
+		$payment = wpbdp_get_payment( $payment->id );
+		$notes   = wp_list_pluck( $payment->get_payment_notes(), 'message' );
+		$this->assertSame( 'pending', $payment->status );
+		$this->assertCount( 1, $notes );
+		$this->assertStringNotContainsString( 'left pending', $notes[0] );
+
+		$this->add_checkout_event(
+			$intent,
+			array_merge(
+				$this->session( 4600, 'ron' ),
+				array(
+					'currency_conversion' => array(
+						'amount_total'    => 1000,
+						'source_currency' => 'usd',
+					),
+				)
+			)
+		);
+
+		$this->assertTrue( $this->process_payment_intent( $intent ) );
+		$this->assertSame( 'completed', wpbdp_get_payment( $payment->id )->status );
+	}
+
+	/**
+	 * Underpaid or mismatched payments that can be checked are handled and stay pending.
+	 *
+	 * @since x.x
+	 *
+	 * @dataProvider handled_mismatch_provider
+	 *
+	 * @param array $intent  Payment intent amount_received and currency.
+	 * @param array $session Checkout session fields, or empty to use the intent metadata.
+	 */
+	public function testCheckedMismatchIsHandledAndLeftPending( $intent, $session ) {
+		$payment = $this->create_payment(
+			array(
+				'amount'   => 100,
+				'currency' => 'USD',
+			)
+		);
+		$intent  = $this->intent_object( $payment, $intent );
+
+		if ( $session ) {
+			$this->add_checkout_event( $intent, $session );
+		}
+
+		$this->assertTrue( $this->process_payment_intent( $intent ) );
+
+		$payment = wpbdp_get_payment( $payment->id );
+		$this->assertSame( 'pending', $payment->status );
+		$this->assertStringContainsString( 'left pending', implode( ' ', wp_list_pluck( $payment->get_payment_notes(), 'message' ) ) );
+	}
+
+	/**
+	 * @since x.x
+	 *
+	 * @return array
+	 */
+	public function handled_mismatch_provider() {
+		return array(
+			'underpaid intent in the payment currency' => array( $this->intent( 100 ), array() ),
+			'session in another currency'              => array( $this->intent( 10000, 'gbp' ), $this->session( 10000, 'gbp' ) ),
+		);
+	}
+
+	/**
+	 * @since x.x
+	 *
+	 * @param WPBDP_Payment $payment Payment the intent belongs to.
+	 * @param array         $intent  Payment intent amount_received and currency.
+	 *
+	 * @return object
+	 */
+	private function intent_object( $payment, $intent ) {
+		return (object) array(
+			'id'                  => 'pi_' . $payment->id,
+			'object'              => 'payment_intent',
+			'confirmation_method' => 'automatic',
+			'latest_charge'       => 'ch_' . $payment->id,
+			'amount_received'     => $intent['amount'],
+			'currency'            => $intent['currency'],
+			'metadata'            => (object) array( 'wpbdp_payment_id' => (string) $payment->id ),
+		);
+	}
+
+	/**
+	 * Make the fake Stripe Connect server list a checkout.session.completed event for an intent.
+	 *
+	 * @since x.x
+	 *
+	 * @param object $intent  Payment intent object.
+	 * @param array  $session Checkout session fields.
+	 *
+	 * @return void
+	 */
+	private function add_checkout_event( $intent, $session ) {
+		$this->checkout_events[] = array(
+			'type' => 'checkout.session.completed',
+			'data' => array(
+				'object' => array_merge(
+					array(
+						'payment_intent'      => $intent->id,
+						'client_reference_id' => $intent->metadata->wpbdp_payment_id,
+					),
+					$session
+				),
+			),
+		);
+	}
+
+	/**
 	 * @since 6.4.31
 	 *
 	 * @return array
@@ -219,7 +347,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	 *
 	 * @param object $intent Payment intent object.
 	 *
-	 * @return void
+	 * @return bool True if the event was handled.
 	 */
 	private function process_payment_intent( $intent ) {
 		$controller = new WPBDPStrpEventsController();
@@ -230,7 +358,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 
 		$method = new ReflectionMethod( $controller, 'process_payment_intent' );
 		$method->setAccessible( true );
-		$method->invoke( $controller );
+		return $method->invoke( $controller );
 	}
 
 	/**

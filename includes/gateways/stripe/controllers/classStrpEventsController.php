@@ -327,6 +327,12 @@ class WPBDPStrpEventsController {
 			return true;
 		}
 
+		if ( ! $this->paid_amount_is_known( $payment ) ) {
+			// Adaptive Pricing: the amount in the payment currency is on a Checkout session that isn't listed yet. Retry later.
+			$this->log_waiting_for_checkout_session( $payment );
+			return false;
+		}
+
 		if ( ! $this->paid_amount_covers_payment( $payment ) ) {
 			return true;
 		}
@@ -373,6 +379,50 @@ class WPBDPStrpEventsController {
 		}
 
 		return null;
+	}
+
+	/**
+	 * Check whether the amount paid can be compared with the payment total yet.
+	 *
+	 * @since x.x
+	 *
+	 * @param WPBDP_Payment $payment The payment the intent belongs to.
+	 *
+	 * @return bool
+	 */
+	private function paid_amount_is_known( $payment ) {
+		if ( $this->checkout_session ) {
+			return true;
+		}
+
+		return strtolower( (string) $payment->currency_code ) === strtolower( (string) ( $this->invoice->currency ?? '' ) );
+	}
+
+	/**
+	 * Add a note, once, when a payment waits for its Checkout session to confirm the amount paid.
+	 *
+	 * @since x.x
+	 *
+	 * @param WPBDP_Payment $payment The payment the intent belongs to.
+	 *
+	 * @return void
+	 */
+	private function log_waiting_for_checkout_session( $payment ) {
+		$note = sprintf(
+			/* translators: %1$s: Stripe payment ID, %2$s: currency charged, %3$s: payment currency */
+			__( 'Stripe payment %1$s was charged in %2$s. The payment stays pending until its Checkout session confirms the amount paid in %3$s.', 'business-directory-plugin' ),
+			$this->invoice->id,
+			strtoupper( (string) ( $this->invoice->currency ?? '' ) ),
+			strtoupper( (string) $payment->currency_code )
+		);
+
+		foreach ( $payment->get_payment_notes() as $logged ) {
+			if ( isset( $logged->message ) && $logged->message === $note ) {
+				return;
+			}
+		}
+
+		$payment->log( $note );
 	}
 
 	/**
