@@ -84,14 +84,14 @@ class WPBDPStrpEventsController {
 			set_transient( 'wpbdp_last_process_' . $event_id, time(), 60 );
 
 			$this->event = WPBDPStrpConnectHelper::get_event( $event_id );
-			if ( is_object( $this->event ) ) {
-				$handled = $this->handle_event();
+			if ( ! is_object( $this->event ) ) {
+				$this->count_failed_event( $event_id );
+			} elseif ( $this->handle_event() ) {
 				$this->track_handled_event( $event_id );
-				if ( ! $handled ) {
-					continue;
-				}
-
 				WPBDPStrpConnectHelper::process_event( $event_id );
+			} elseif ( 'invoice.payment_failed' === $this->event->type ) {
+				// A late retry could expire a listing that was paid in the meantime.
+				$this->track_handled_event( $event_id );
 			} else {
 				$this->count_failed_event( $event_id );
 			}
@@ -144,18 +144,22 @@ class WPBDPStrpEventsController {
 	 */
 	private function count_failed_event( $event_id ) {
 		$transient_name = 'wpbdp_failed_event_' . $event_id;
-		$transient      = get_transient( $transient_name );
-		if ( is_int( $transient ) ) {
-			$failed_count = $transient + 1;
-		} else {
-			$failed_count = 1;
+		$failures       = get_transient( $transient_name );
+		if ( ! is_array( $failures ) ) {
+			$failures = array(
+				'count' => 0,
+				'first' => time(),
+			);
 		}
 
+		++$failures['count'];
+
 		$maximum_retries = 3;
-		if ( $failed_count >= $maximum_retries ) {
+		$retry_window    = DAY_IN_SECONDS;
+		if ( $failures['count'] >= $maximum_retries && time() - $failures['first'] >= $retry_window ) {
 			$this->track_handled_event( $event_id );
 		} else {
-			set_transient( $transient_name, $failed_count, 4 * DAY_IN_SECONDS );
+			set_transient( $transient_name, $failures, 4 * DAY_IN_SECONDS );
 		}
 	}
 
