@@ -47,7 +47,6 @@ class WPBDP_AJAX_Response {
 			$response['message'] = $this->message;
 		}
 
-		print json_encode( $response );
-		wp_die();
+		wp_send_json( $response );
 	}
 }

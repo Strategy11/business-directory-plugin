@@ -621,7 +621,7 @@ final class WPBDP {
 			$error_msg = '';
 
 			foreach ( $errors as $fname => $error ) {
-				$error_msg .= sprintf( '&#149; %s: %s', $fname, $error ) . '<br />';
+				$error_msg .= sprintf( '&#149; %s: %s', esc_html( $fname ), esc_html( $error ) ) . '<br />';
 			}
 
 			$res->add( 'uploadErrors', $error_msg );
