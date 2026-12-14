@@ -497,15 +497,18 @@ class WPBDPStrpEventsController {
 	 */
 	private function get_paid_amount() {
 		$conversion = $this->checkout_session->currency_conversion ?? null;
-		if ( isset( $conversion->amount_total, $conversion->source_currency ) ) {
-			return $this->amount_and_currency( $conversion->amount_total, $conversion->source_currency );
+		$sources    = array(
+			array( $conversion->amount_total ?? null, $conversion->source_currency ?? '' ),
+			array( $this->checkout_session->amount_total ?? null, $this->checkout_session->currency ?? '' ),
+		);
+
+		foreach ( $sources as list( $amount, $currency ) ) {
+			if ( isset( $amount ) && '' !== (string) $currency ) {
+				return $this->amount_and_currency( $amount, $currency );
+			}
 		}
 
-		if ( isset( $this->checkout_session->amount_total ) ) {
-			return $this->amount_and_currency( $this->checkout_session->amount_total, $this->checkout_session->currency ?? '' );
-		}
-
-		// No session, or the Connect server didn't send the session amount.
+		// No session, or the Connect server sent it without an amount or currency.
 		return $this->amount_and_currency( $this->invoice->amount_received ?? 0, $this->invoice->currency ?? '' );
 	}
 
