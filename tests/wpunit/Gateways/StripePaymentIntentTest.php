@@ -236,6 +236,28 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 			'session for less than the payment total' => array( $usd_100, $this->intent( 100 ), $this->session( 100 ), 'pending' ),
 			'session without an amount'              => array( $usd_100, $this->intent( 10000 ), $this->session_without_amount(), 'completed' ),
 			'session without an amount, underpaid'   => array( $usd_100, $this->intent( 100 ), $this->session_without_amount(), 'pending' ),
+			'session without a currency'             => array( $usd_100, $this->intent( 10000 ), array( 'amount_total' => 10000 ), 'completed' ),
+			'session without a currency, intent in another currency' => array( $usd_100, $this->intent( 10000, 'eur' ), array( 'amount_total' => 10000 ), 'pending' ),
+			'conversion without a source currency'   => array(
+				$usd_100,
+				$this->intent( 10000 ),
+				array_merge(
+					$this->session( 10000 ),
+					array(
+						'currency_conversion' => array(
+							'amount_total'    => 10000,
+							'source_currency' => '',
+						),
+					)
+				),
+				'completed',
+			),
+			'empty currency conversion'              => array(
+				$usd_100,
+				$this->intent( 10000 ),
+				array_merge( $this->session( 10000 ), array( 'currency_conversion' => array() ) ),
+				'completed',
+			),
 			'session with a currency conversion'     => array(
 				$usd_100,
 				$this->intent( 9200, 'eur' ),
