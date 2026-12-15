@@ -258,8 +258,8 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 			return true;
 		}
 
-		// wp_trim_excerpt() unhooks do_blocks() while it runs the_content filter.
-		$in_excerpt = false === has_filter( 'the_content', 'do_blocks' );
+		// Newer versions of wp_trim_excerpt() also unhook do_blocks() while running the_content filter.
+		$in_excerpt = doing_filter( 'get_the_excerpt' ) || false === has_filter( 'the_content', 'do_blocks' );
 		$key        = md5( $listing_content ) . (int) $in_excerpt;
 
 		if ( ! isset( $this->listing_content_variants[ $key ] ) ) {
