@@ -35,6 +35,13 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	private $stored_names = array();
 
 	/**
+	 * File the next upload sends instead of the default PNG.
+	 *
+	 * @var array|null
+	 */
+	private $next_upload = null;
+
+	/**
 	 * @since 6.4.31
 	 */
 	public function setUp(): void {
@@ -123,6 +130,20 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
+	 * @since x.x
+	 */
+	public function testUploadErrorEscapesTheFileName() {
+		$listing = $this->create_listing_with_plan( 1 );
+		$this->next_upload = $this->make_file( '<b>listing.txt', 'text/plain', 'not an image' );
+
+		$response = $this->dispatch_upload( $listing->get_id(), 0 );
+
+		$this->assertTrue( $response['success'] );
+		$this->assertStringContainsString( '&lt;b&gt;listing.txt', $response['data']['uploadErrors'] );
+		$this->assertStringNotContainsString( '<b>', $response['data']['uploadErrors'] );
+	}
+
+	/**
 	 * Record the file WordPress is about to store, then stop the upload.
 	 * Test files are not real uploads, so WordPress would refuse them later anyway.
 	 *
@@ -150,7 +171,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 		global $wpbdp;
 
 		$_FILES = array(
-			'images' => $this->make_file( 'listing.png', 'image/png', $this->get_png() ),
+			'images' => $this->next_upload ?? $this->make_file( 'listing.png', 'image/png', $this->get_png() ),
 		);
 		$_POST  = array(
 			'listing_id'   => $listing_id,
