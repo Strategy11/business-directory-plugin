@@ -286,9 +286,9 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	 */
 	public function testEmbedHtmlInListingStaysInert() {
 		$this->go_to_listing( 'https://example.com/post' );
-		$html = '<blockquote>[wpbdp_test_marker]<!-- wp:' . self::BLOCK . ' /--></blockquote>';
+		$html = '<blockquote>[wpbdp_test_marker] [wpbdp_test_marker--x]<!-- wp:' . self::BLOCK . ' /--></blockquote>';
 
-		$filtered = do_shortcode( do_blocks( apply_filters( 'embed_oembed_html', $html, 'https://example.com/post', array(), 0 ) ) );
+		$filtered = do_shortcode( wptexturize( do_blocks( apply_filters( 'embed_oembed_html', $html, 'https://example.com/post', array(), 0 ) ) ) );
 
 		$this->assertStringNotContainsString( 'SHORTCODE-RAN', $filtered );
 		$this->assertStringNotContainsString( 'BLOCK-RAN', $filtered );

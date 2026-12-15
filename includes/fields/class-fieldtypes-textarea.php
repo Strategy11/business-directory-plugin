@@ -81,12 +81,12 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	 *
 	 * @since x.x
 	 *
-	 * @param string $content         Content being filtered.
-	 * @param string $listing_content The listing's raw post content.
+	 * @param string      $content         Content being filtered.
+	 * @param string|null $listing_content The listing's raw post content, or null to escape every match.
 	 *
 	 * @return string
 	 */
-	private function escape_listing_dashed_shortcodes( $content, $listing_content ) {
+	private function escape_listing_dashed_shortcodes( $content, $listing_content = null ) {
 		global $shortcode_tags;
 
 		if ( empty( $shortcode_tags ) || false === strpos( $content, '--' ) ) {
@@ -103,7 +103,9 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 		$escaped = preg_replace_callback(
 			'/\[(?:' . implode( '|', $tags ) . ')--/',
 			function ( $match ) use ( $listing_content ) {
-				return $this->is_listing_text( $match[0], $listing_content ) ? '&#091;' . substr( $match[0], 1 ) : $match[0];
+				$escape = null === $listing_content || $this->is_listing_text( $match[0], $listing_content );
+
+				return $escape ? '&#091;' . substr( $match[0], 1 ) : $match[0];
 			},
 			$content
 		);
@@ -134,7 +136,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 			$html
 		);
 
-		return $escaped ?? self::escape_brackets( $html );
+		return $this->escape_listing_dashed_shortcodes( $escaped ?? self::escape_brackets( $html ) );
 	}
 
 	/**
