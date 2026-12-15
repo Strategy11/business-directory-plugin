@@ -116,9 +116,9 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	 *
 	 * @since x.x
 	 *
-	 * @param string|false $html Embed HTML.
+	 * @param false|string $html Embed HTML.
 	 *
-	 * @return string|false
+	 * @return false|string
 	 */
 	public function disable_listing_embed_shortcodes( $html ) {
 		if ( ! is_string( $html ) || ! $this->is_restricted_listing( get_post() ) ) {
