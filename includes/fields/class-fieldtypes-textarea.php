@@ -17,6 +17,24 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	 */
 	private $content_allows_shortcodes;
 
+	/**
+	 * Matches a block delimiter, such as `<!-- wp:paragraph -->`, up to the first `-->`.
+	 *
+	 * @since x.x
+	 *
+	 * @var string
+	 */
+	const BLOCK_DELIMITER_REGEX = '/<!--\s+\/?wp:[^-]*+(?:-(?!->)[^-]*+)*+-->/';
+
+	/**
+	 * Listing content as changed before the_content filter runs, keyed by an md5 of the raw content.
+	 *
+	 * @since x.x
+	 *
+	 * @var array
+	 */
+	private $listing_content_variants = array();
+
 	public function __construct() {
 		parent::__construct( _x( 'Textarea', 'form-fields api', 'business-directory-plugin' ) );
 
@@ -25,6 +43,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 
 		// Before core embeds (8) and do_shortcode (11).
 		add_filter( 'the_content', array( $this, 'disable_listing_content_shortcodes' ), 7 );
+		add_filter( 'embed_oembed_html', array( $this, 'disable_listing_embed_shortcodes' ) );
 	}
 
 	/**
@@ -39,11 +58,12 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	public function disable_listing_content_shortcodes( $content ) {
 		$post = get_post();
 
-		if ( ! $post || WPBDP_POST_TYPE !== $post->post_type || $this->listing_content_allows_shortcodes() ) {
+		if ( ! $this->is_restricted_listing( $post ) ) {
 			return $content;
 		}
 
 		$listing_content = $post->post_content;
+		$content         = $this->strip_listing_block_delimiters( $content, $listing_content );
 
 		$escaped = preg_replace_callback(
 			'/' . get_shortcode_regex() . '/',
@@ -53,7 +73,141 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 			$content
 		);
 
-		return $escaped ?? $content;
+		return $this->escape_listing_dashed_shortcodes( $escaped ?? self::escape_brackets( $content ), $listing_content );
+	}
+
+	/**
+	 * Escape a shortcode tag followed by "--", which wptexturize() turns into a dash that ends the tag name.
+	 *
+	 * @since x.x
+	 *
+	 * @param string      $content         Content being filtered.
+	 * @param string|null $listing_content The listing's raw post content, or null to escape every match.
+	 *
+	 * @return string
+	 */
+	private function escape_listing_dashed_shortcodes( $content, $listing_content = null ) {
+		global $shortcode_tags;
+
+		if ( empty( $shortcode_tags ) || false === strpos( $content, '--' ) ) {
+			return $content;
+		}
+
+		$tags = array_map(
+			function ( $tag ) {
+				return preg_quote( $tag, '/' );
+			},
+			array_keys( $shortcode_tags )
+		);
+
+		$escaped = preg_replace_callback(
+			'/\[(?:' . implode( '|', $tags ) . ')--/',
+			function ( $match ) use ( $listing_content ) {
+				$escape = null === $listing_content || $this->is_listing_text( $match[0], $listing_content );
+
+				return $escape ? '&#091;' . substr( $match[0], 1 ) : $match[0];
+			},
+			$content
+		);
+
+		return $escaped ?? self::escape_brackets( $content );
+	}
+
+	/**
+	 * Keep shortcodes and blocks in embedded content from running inside a listing's content.
+	 *
+	 * @since x.x
+	 *
+	 * @param false|string $html Embed HTML.
+	 *
+	 * @return false|string
+	 */
+	public function disable_listing_embed_shortcodes( $html ) {
+		if ( ! is_string( $html ) || ! $this->is_restricted_listing( get_post() ) ) {
+			return $html;
+		}
+
+		$html    = self::strip_block_delimiters( $html );
+		$escaped = preg_replace_callback(
+			'/' . get_shortcode_regex() . '/',
+			function ( $shortcode ) {
+				return self::escape_brackets( $shortcode[0] );
+			},
+			$html
+		);
+
+		return $this->escape_listing_dashed_shortcodes( $escaped ?? self::escape_brackets( $html ) );
+	}
+
+	/**
+	 * Check if a post is a listing whose content may not run shortcodes or blocks.
+	 *
+	 * @since x.x
+	 *
+	 * @param WP_Post|null $post Post.
+	 *
+	 * @return bool
+	 */
+	private function is_restricted_listing( $post ) {
+		return $post && WPBDP_POST_TYPE === $post->post_type && ! $this->listing_content_allows_shortcodes();
+	}
+
+	/**
+	 * Remove the block delimiters that come from the listing's own content, so its blocks aren't rendered.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $content         Content being filtered.
+	 * @param string $listing_content The listing's raw post content.
+	 *
+	 * @return string
+	 */
+	private function strip_listing_block_delimiters( $content, $listing_content ) {
+		if ( false === strpos( $content, '<!--' ) ) {
+			return $content;
+		}
+
+		$sources = array( $listing_content, self::remove_more_tags( $listing_content ) );
+
+		// Repeat, since removing a delimiter can join the text around it into a new one.
+		do {
+			$previous = $content;
+			$content  = preg_replace_callback(
+				self::BLOCK_DELIMITER_REGEX,
+				function ( $delimiter ) use ( $sources ) {
+					return self::contains_text( $sources, self::remove_more_span( $delimiter[0] ) ) ? '' : $delimiter[0];
+				},
+				$content
+			);
+
+			$sources = preg_replace( self::BLOCK_DELIMITER_REGEX, '', $sources );
+		} while ( null !== $content && null !== $sources && $content !== $previous );
+
+		if ( null === $content || null === $sources ) {
+			// If the regex fails, keep any block from rendering.
+			return str_replace( '<!--', '&lt;!--', $previous );
+		}
+
+		return $content;
+	}
+
+	/**
+	 * Remove all block delimiters from a text.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $text Text with block markup.
+	 *
+	 * @return string
+	 */
+	private static function strip_block_delimiters( $text ) {
+		do {
+			$previous = $text;
+			$text     = preg_replace( self::BLOCK_DELIMITER_REGEX, '', $text, -1, $count );
+		} while ( $count );
+
+		// If the regex fails, keep any block from rendering.
+		return $text ?? str_replace( '<!--', '&lt;!--', $previous );
 	}
 
 	/**
@@ -70,12 +224,214 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 		// [[tag]] is already shown as text by do_shortcode().
 		$is_escaped = '[' === $shortcode[1] && ']' === $shortcode[6];
 
-		if ( $is_escaped || false === strpos( $listing_content, $shortcode[0] ) ) {
+		if ( $is_escaped || ! $this->is_listing_text( $shortcode[0], $listing_content ) ) {
 			return $shortcode[0];
 		}
 
+		return self::escape_brackets( $shortcode[0] );
+	}
+
+	/**
+	 * Escape square brackets so the text can't run as a shortcode.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $text Text.
+	 *
+	 * @return string
+	 */
+	private static function escape_brackets( $text ) {
 		// Unlike &#91;, unescape_invalid_shortcodes() doesn't turn &#091; back into a bracket.
-		return str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), $shortcode[0] );
+		return str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), $text );
+	}
+
+	/**
+	 * Check if a text comes from the listing's content, as stored or as prepared for display or for an excerpt.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $text            Text to look for.
+	 * @param string $listing_content The listing's raw post content.
+	 *
+	 * @return bool
+	 */
+	private function is_listing_text( $text, $listing_content ) {
+		if ( false !== strpos( $listing_content, $text ) ) {
+			return true;
+		}
+
+		// Newer versions of wp_trim_excerpt() also unhook do_blocks() while running the_content filter.
+		$in_excerpt = doing_filter( 'get_the_excerpt' ) || false === has_filter( 'the_content', 'do_blocks' );
+		$key        = md5( $listing_content ) . (int) $in_excerpt;
+
+		if ( ! isset( $this->listing_content_variants[ $key ] ) ) {
+			$this->listing_content_variants = array( $key => $this->listing_content_variants( $listing_content, $in_excerpt ) );
+		}
+
+		$variants = $this->listing_content_variants[ $key ];
+
+		return self::contains_text( $variants['content'], self::remove_more_span( $text ) ) || self::starts_in_teaser( $text, $variants['teasers'] );
+	}
+
+	/**
+	 * Check if any of the texts contains a string.
+	 *
+	 * @since x.x
+	 *
+	 * @param string[] $texts  Texts to search.
+	 * @param string   $needle String to find.
+	 *
+	 * @return bool
+	 */
+	private static function contains_text( $texts, $needle ) {
+		foreach ( $texts as $text ) {
+			if ( false !== strpos( $text, $needle ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Check if a text starts inside a teaser and continues past its end, into the "more" link.
+	 *
+	 * @since x.x
+	 *
+	 * @param string   $text    Text to look for.
+	 * @param string[] $teasers Teasers of the listing content.
+	 *
+	 * @return bool
+	 */
+	private static function starts_in_teaser( $text, $teasers ) {
+		foreach ( $teasers as $teaser ) {
+			$position = strpos( $teaser, '[' );
+
+			while ( false !== $position ) {
+				if ( 0 === strpos( $text, substr( $teaser, $position ) ) ) {
+					return true;
+				}
+
+				$position = strpos( $teaser, '[', $position + 1 );
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Split content into pages, like generate_postdata() does.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $content Post content.
+	 *
+	 * @return string[] Pages, or an empty array if there is only one.
+	 */
+	private static function split_pages( $content ) {
+		if ( false === strpos( $content, '<!--nextpage-->' ) ) {
+			return array();
+		}
+
+		$content = str_replace(
+			array( "\n<!--nextpage-->\n", "\n<!--nextpage-->", "<!--nextpage-->\n", '<!-- wp:nextpage -->', '<!-- /wp:nextpage -->' ),
+			array( '<!--nextpage-->', '<!--nextpage-->', '<!--nextpage-->', '', '' ),
+			$content
+		);
+
+		return explode( '<!--nextpage-->', $content );
+	}
+
+	/**
+	 * Remove the more and noteaser tags, like get_the_content() does.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $content Post content.
+	 *
+	 * @return string
+	 */
+	private static function remove_more_tags( $content ) {
+		$content = str_replace( '<!--noteaser-->', '', $content );
+
+		return preg_replace( '/<!--more(.*?)?-->/', '', $content, 1 ) ?? $content;
+	}
+
+	/**
+	 * Remove the span that get_the_content() adds in place of the more tag.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $text Text.
+	 *
+	 * @return string
+	 */
+	private static function remove_more_span( $text ) {
+		return preg_replace( '/<span id="more-\d+"><\/span>/', '', $text ) ?? $text;
+	}
+
+	/**
+	 * Get the listing content after the changes made before the_content filter runs, which can join text into a shortcode.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $listing_content The listing's raw post content.
+	 * @param bool   $in_excerpt      Whether the content is being prepared for an excerpt.
+	 *
+	 * @return array
+	 */
+	private function listing_content_variants( $listing_content, $in_excerpt ) {
+		$variants = array(
+			'content' => array(),
+			'teasers' => array(),
+		);
+
+		$has_more = preg_match( '/<!--more(.*?)?-->/', $listing_content, $more );
+		$bases    = array_map( array( __CLASS__, 'remove_more_tags' ), array_merge( array( $listing_content ), self::split_pages( $listing_content ) ) );
+
+		if ( $has_more ) {
+			$teaser  = explode( $more[0], $listing_content, 2 )[0];
+			$bases[] = $teaser;
+
+			// get_the_content() uses the text in the more tag as the "more" link text.
+			$variants['content'][] = strip_tags( wp_kses_no_null( trim( $more[1] ) ) );
+			$variants['teasers']   = array( $teaser, force_balance_tags( $teaser ) );
+		}
+
+		foreach ( $bases as $base ) {
+			// get_the_content() also balances the tags of a teaser.
+			foreach ( array( $base, force_balance_tags( $base ) ) as $text ) {
+				$variants['content'][] = $text;
+				$variants['content'][] = self::strip_block_delimiters( $text );
+
+				if ( $in_excerpt ) {
+					$variants['content'][] = self::excerpt_content( $text );
+				}
+			}
+		}
+
+		$variants['teasers'] = array_merge( $variants['teasers'], array_map( array( __CLASS__, 'strip_block_delimiters' ), $variants['teasers'] ) );
+
+		return $variants;
+	}
+
+	/**
+	 * Prepare content the way wp_trim_excerpt() does before running the_content filter.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $content Post content.
+	 *
+	 * @return string
+	 */
+	private static function excerpt_content( $content ) {
+		$content = excerpt_remove_blocks( strip_shortcodes( $content ) );
+
+		if ( function_exists( 'excerpt_remove_footnotes' ) ) {
+			$content = excerpt_remove_footnotes( $content );
+		}
+
+		return $content;
 	}
 
 	/**
@@ -358,6 +714,10 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 
 		$tags  = $this->allowed_html_tags( $field );
 		$value = wp_kses( $value, $tags );
+
+		if ( ! $tags && is_string( $value ) ) {
+			$value = self::strip_block_delimiters( $value );
+		}
 
 		return parent::store_field_value( $field, $post_id, $value );
 	}
