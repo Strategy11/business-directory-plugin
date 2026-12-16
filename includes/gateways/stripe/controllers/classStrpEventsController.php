@@ -384,7 +384,7 @@ class WPBDPStrpEventsController {
 	/**
 	 * Check whether the amount paid can be compared with the payment total yet.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param WPBDP_Payment $payment The payment the intent belongs to.
 	 *
@@ -401,7 +401,7 @@ class WPBDPStrpEventsController {
 	/**
 	 * Add a note, once, when a payment waits for its Checkout session to confirm the amount paid.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param WPBDP_Payment $payment The payment the intent belongs to.
 	 *

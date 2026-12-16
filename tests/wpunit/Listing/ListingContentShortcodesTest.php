@@ -152,7 +152,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @return array
 	 */
@@ -175,7 +175,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @dataProvider blockMarkupProvider
 	 *
@@ -188,7 +188,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testTitleShortcodeDoesNotRunThroughPostTitleBlock() {
 		$content = 'before <!-- wp:post-title /--> after';
@@ -198,7 +198,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @return array
 	 */
@@ -210,7 +210,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @dataProvider joinedShortcodeProvider
 	 *
@@ -223,7 +223,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @return array
 	 */
@@ -238,7 +238,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @dataProvider excerptProvider
 	 *
@@ -252,7 +252,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @return array
 	 */
@@ -266,7 +266,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @dataProvider moreTagProvider
 	 *
@@ -282,7 +282,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testEmbedHtmlInListingStaysInert() {
 		$this->go_to_listing( 'https://example.com/post' );
@@ -295,7 +295,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testEmbedHtmlOutsideListingIsUnchanged() {
 		$GLOBALS['post'] = get_post( self::factory()->post->create() );
@@ -305,7 +305,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testDescriptionWithoutHtmlIsStoredWithoutBlockDelimiters() {
 		$listing_id = $this->create_listing( '' );
@@ -316,7 +316,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testDescriptionWithHtmlKeepsBlockDelimiters() {
 		$field = $this->content_field();
@@ -332,7 +332,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @dataProvider allowedSettingsProvider
 	 *
@@ -351,7 +351,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testBlockNotFromListingContentStillRenders() {
 		$this->go_to_listing( "<!-- wp:paragraph -->\n<p>listing</p>\n<!-- /wp:paragraph -->" );
@@ -365,7 +365,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	/**
 	 * Run content through the_content filter, like a page view or REST response.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $content Content to render.
 	 *
@@ -400,7 +400,7 @@ class ListingContentShortcodesTest extends WPUnitTestCase {
 	/**
 	 * Create a listing without content filters, like data already in the database.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $content Listing content.
 	 * @param string $title   Listing title.

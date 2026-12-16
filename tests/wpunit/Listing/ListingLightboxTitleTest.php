@@ -21,7 +21,7 @@ class ListingLightboxTitleTest extends WPUnitTestCase {
 	/**
 	 * The title as the browser exposes it to ThickBox, after decoding the attribute once.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $caption Stored caption.
 	 *
@@ -32,7 +32,7 @@ class ListingLightboxTitleTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testEntityEncodedMarkupStaysEscapedAfterDecoding() {
 		$title = $this->decoded_title( '&lt;img src=x onerror=alert(1)&gt;' );
@@ -41,7 +41,7 @@ class ListingLightboxTitleTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testQuotesCannotBreakOutOfThickBoxAltAttribute() {
 		$title = $this->decoded_title( "x' onload='alert(1)" );
@@ -51,7 +51,7 @@ class ListingLightboxTitleTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testDoubleEncodedMarkupStaysEscapedAfterDecoding() {
 		$title = $this->decoded_title( '&amp;lt;script&amp;gt;' );
@@ -60,7 +60,7 @@ class ListingLightboxTitleTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testPlainCaptionRendersAsTextInThickBox() {
 		$title = $this->decoded_title( 'Tom & Jerry\'s "red" &lt; photo' );

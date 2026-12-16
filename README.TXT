@@ -4,7 +4,7 @@ Tags: business directory, directory plugin, member directory, listing manager, c
 Requires at least: 5.9
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 6.4.31
+Stable tag: 6.4.32
 License: GPLv2 or later
 
 Build a business directory or member directory on WordPress, complete with a listing manager and directory website builder. No developer needed.
@@ -221,6 +221,13 @@ See the guide on [translating the Business Directory Plugin into another languag
 Yes, with one restriction: do not "network activate" the plugin, since that would share the database across every site. Activate it only on the sub-sites that need it, under Plugins -> Add New as the Administrator user. Don't activate it as the "super admin."
 
 == Changelog ==
+= 6.4.32 =
+* Fix: Escape shortcode tags in listing embed HTML
+* Fix: Listing content blocks and shortcodes remain inert when the Description field disallows them
+* Fix: Excerpt detection improved for WordPress compatibility
+* Fix: Escape image captions in lightbox link titles
+* Fix: Stripe payment processing enhanced for currency, amount, and event handling
+
 = 6.4.31 =
 * Enhancement: Listing's current plan displays on the renewal page
 * Enhancement: Add-on install and activation errors now show readable messages
@@ -340,7 +347,4 @@ Yes, with one restriction: do not "network activate" the plugin, since that woul
 * Fix: Duplicated form fields in the activation process on PHP 8.1.
 * Fix: Phone field being registered as text field in the installation process.
 * Fix: PHP 8.2 notices
-
-= 6.4.15 =
-* Fix: Vulnerability when submitting a new listing
 
