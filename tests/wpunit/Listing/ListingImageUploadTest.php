@@ -130,7 +130,7 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testUploadErrorEscapesTheFileName() {
 		$listing = $this->create_listing_with_plan( 1 );

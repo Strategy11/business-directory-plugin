@@ -90,7 +90,7 @@ final class WPBDP_Listing_Image {
 	/**
 	 * Escape an image caption for the title attribute of a ThickBox link.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $caption Image caption.
 	 *

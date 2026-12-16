@@ -92,7 +92,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	 * An intent charged in the customer's currency, with no Checkout session found yet,
 	 * is retried instead of being left pending for good.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 */
 	public function testAdaptivePricingIntentWithoutSessionIsRetried() {
 		$payment = $this->create_payment(
@@ -132,7 +132,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	/**
 	 * Underpaid or mismatched payments that can be checked are handled and stay pending.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @dataProvider handled_mismatch_provider
 	 *
@@ -160,7 +160,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @return array
 	 */
@@ -172,7 +172,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	}
 
 	/**
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param WPBDP_Payment $payment Payment the intent belongs to.
 	 * @param array         $intent  Payment intent amount_received and currency.
@@ -194,7 +194,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	/**
 	 * Make the fake Stripe Connect server list a checkout.session.completed event for an intent.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param object $intent  Payment intent object.
 	 * @param array  $session Checkout session fields.
@@ -330,7 +330,7 @@ class StripePaymentIntentTest extends WPUnitTestCase {
 	/**
 	 * A Checkout session shaped like the Connect server's filtered event, which has no amount_total.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @return array
 	 */

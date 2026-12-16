@@ -17,7 +17,7 @@ class WPBDPStrpConnectHelper {
 	/**
 	 * Nonce action for requests sent from the Stripe Connect settings screen.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @var string
 	 */
@@ -64,7 +64,7 @@ class WPBDPStrpConnectHelper {
 	/**
 	 * Send a JSON error unless an administrator sent the request from the Stripe settings screen.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @return void
 	 */

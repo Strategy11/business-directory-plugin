@@ -20,7 +20,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Matches a block delimiter, such as `<!-- wp:paragraph -->`, up to the first `-->`.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @var string
 	 */
@@ -29,7 +29,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Listing content as changed before the_content filter runs, keyed by an md5 of the raw content.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @var array
 	 */
@@ -79,7 +79,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Escape a shortcode tag followed by "--", which wptexturize() turns into a dash that ends the tag name.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string      $content         Content being filtered.
 	 * @param string|null $listing_content The listing's raw post content, or null to escape every match.
@@ -116,7 +116,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Keep shortcodes and blocks in embedded content from running inside a listing's content.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param false|string $html Embed HTML.
 	 *
@@ -142,7 +142,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Check if a post is a listing whose content may not run shortcodes or blocks.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param WP_Post|null $post Post.
 	 *
@@ -155,7 +155,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Remove the block delimiters that come from the listing's own content, so its blocks aren't rendered.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $content         Content being filtered.
 	 * @param string $listing_content The listing's raw post content.
@@ -194,7 +194,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Remove all block delimiters from a text.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $text Text with block markup.
 	 *
@@ -234,7 +234,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Escape square brackets so the text can't run as a shortcode.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $text Text.
 	 *
@@ -248,7 +248,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Check if a text comes from the listing's content, as stored or as prepared for display or for an excerpt.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $text            Text to look for.
 	 * @param string $listing_content The listing's raw post content.
@@ -276,7 +276,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Check if any of the texts contains a string.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string[] $texts  Texts to search.
 	 * @param string   $needle String to find.
@@ -296,7 +296,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Check if a text starts inside a teaser and continues past its end, into the "more" link.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string   $text    Text to look for.
 	 * @param string[] $teasers Teasers of the listing content.
@@ -322,7 +322,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Split content into pages, like generate_postdata() does.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $content Post content.
 	 *
@@ -345,7 +345,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Remove the more and noteaser tags, like get_the_content() does.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $content Post content.
 	 *
@@ -360,7 +360,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Remove the span that get_the_content() adds in place of the more tag.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $text Text.
 	 *
@@ -373,7 +373,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Get the listing content after the changes made before the_content filter runs, which can join text into a shortcode.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $listing_content The listing's raw post content.
 	 * @param bool   $in_excerpt      Whether the content is being prepared for an excerpt.
@@ -418,7 +418,7 @@ class WPBDP_FieldTypes_TextArea extends WPBDP_Form_Field_Type {
 	/**
 	 * Prepare content the way wp_trim_excerpt() does before running the_content filter.
 	 *
-	 * @since x.x
+	 * @since 6.4.32
 	 *
 	 * @param string $content Post content.
 	 *
