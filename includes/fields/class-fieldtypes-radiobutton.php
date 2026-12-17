@@ -108,7 +108,7 @@ class WPBDP_FieldTypes_RadioButton extends WPBDP_Form_Field_Type {
 
 		$html     = '';
 		$i        = 1;
-		$selected = $this->get_field_selected_value( $field );
+		$selected = $this->get_unposted_selected_value( $field );
 
 		foreach ( $options as $option => $label ) {
 			$css_classes   = array();

@@ -248,7 +248,7 @@ class WPBDP_FieldTypes_Select extends WPBDP_Form_Field_Type {
 	private function add_options_to_field( $options, $value, $field ) {
 		$html = '';
 
-		$selected = $this->get_field_selected_value( $field );
+		$selected = $this->get_unposted_selected_value( $field );
 
 		foreach ( $options as $option => $label ) {
 			$option_data = array(

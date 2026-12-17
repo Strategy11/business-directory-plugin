@@ -132,6 +132,23 @@ class WPBDP_Form_Field_Type {
 		return false !== $value ? $value : null;
 	}
 
+	/**
+	 * Retrieve the option name for the saved value, unless a choice was posted for the field.
+	 *
+	 * @since x.x
+	 *
+	 * @param WPBDP_Form_Field $field The field object.
+	 *
+	 * @return string|null
+	 */
+	protected function get_unposted_selected_value( $field ) {
+		if ( null !== $field->value_from_POST() ) {
+			return null;
+		}
+
+		return $this->get_field_selected_value( $field );
+	}
+
 	public function get_field_html_value( &$field, $post_id ) {
 		$post = get_post( $post_id );
 
