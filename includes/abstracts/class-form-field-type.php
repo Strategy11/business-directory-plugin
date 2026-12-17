@@ -126,6 +126,11 @@ class WPBDP_Form_Field_Type {
 			return null;
 		}
 
+		// A posted choice replaces the saved one, which may not be stored yet.
+		if ( null !== $field->value_from_POST() ) {
+			return null;
+		}
+
 		$post_id = ! empty( $listing_param ) ? intval( $listing_param ) : intval( $post_param );
 		$value   = get_post_meta( $post_id, '_wpbdp[fields][' . $field->get_id() . ']_selected', true );
 
