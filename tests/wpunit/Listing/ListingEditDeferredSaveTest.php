@@ -20,9 +20,30 @@ class ListingEditDeferredSaveTest extends WPUnitTestCase {
 	protected $tester;
 
 	/**
+	 * ID of the main directory page.
+	 *
+	 * @var int
+	 */
+	private $main_page_id = 0;
+
+	/**
+	 * @since x.x
+	 */
+	protected function after_setup() {
+		$this->main_page_id = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_content' => '[businessdirectory]',
+			)
+		);
+		add_filter( 'wpbdp_get_page_ids', array( $this, 'filter_main_page_ids' ), 10, 2 );
+	}
+
+	/**
 	 * @since x.x
 	 */
 	public function tearDown(): void {
+		remove_filter( 'wpbdp_get_page_ids', array( $this, 'filter_main_page_ids' ), 10 );
 		$_GET     = array();
 		$_POST    = array();
 		$_REQUEST = array();
@@ -60,6 +81,20 @@ class ListingEditDeferredSaveTest extends WPUnitTestCase {
 
 		$this->assertSame( array( 'Alpha' ), $checked[1] );
 		$this->assertSame( 'Gamma', get_post_meta( $listing_id, '_wpbdp[fields][' . $radio->get_id() . ']', true ) );
+	}
+
+	/**
+	 * Point BD at the test's main directory page.
+	 *
+	 * @since x.x
+	 *
+	 * @param array|null $page_ids Page IDs found.
+	 * @param string     $page     Page name.
+	 *
+	 * @return array|null
+	 */
+	public function filter_main_page_ids( $page_ids, $page ) {
+		return 'main' === $page ? array( $this->main_page_id ) : $page_ids;
 	}
 
 	/**
