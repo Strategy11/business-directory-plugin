@@ -44,6 +44,24 @@ class WPBDP__Views__Submit_Listing extends WPBDP__Authenticated_Listing_View {
 	 */
 	protected $created_listing_in_request = false;
 
+	/**
+	 * Field values of an edited listing, stored only when the edit is saved.
+	 *
+	 * @since x.x
+	 *
+	 * @var array
+	 */
+	private $deferred_field_values = array();
+
+	/**
+	 * All field values posted while editing, passed to modules when the edit is saved.
+	 *
+	 * @since x.x
+	 *
+	 * @var array
+	 */
+	private $edited_field_values = array();
+
 	public function get_title() {
 		return __( 'Add Listing', 'business-directory-plugin' );
 	}
@@ -1536,17 +1554,14 @@ class WPBDP__Views__Submit_Listing extends WPBDP__Authenticated_Listing_View {
 					$validation_errors[ $field->get_id() ] = $field_errors;
 					$field->add_validation_error( $field_errors );
 				} else {
-					$field->store_value( $this->listing->get_id(), $value );
+					$this->store_field_value( $field, $value );
 				}
 			}
 
 			$fields[] = $field;
 		}
 
-		// FIXME: fake this (for compatibility with modules) until we move everything to wpbdp_save_listing() and
-		// friends. See #2945.
-		// phpcs:ignore WordPress.NamingConventions.ValidHookName
-		do_action_ref_array( 'WPBDP_Listing::set_field_values', array( &$this->listing, $field_values ) );
+		$this->set_field_values( $field_values );
 
 		if ( $validation_errors ) {
 			$this->messages( __( 'Please check the form for errors, correct them and submit again.', 'business-directory-plugin' ), 'error', 'listing_fields' );
@@ -1554,6 +1569,81 @@ class WPBDP__Views__Submit_Listing extends WPBDP__Authenticated_Listing_View {
 		}
 
 		return $this->section_render( 'submit-listing-fields', compact( 'fields', 'field_values', 'validation_errors' ) );
+	}
+
+	/**
+	 * Store a field value, or hold it until the edit is saved.
+	 *
+	 * @since x.x
+	 *
+	 * @param WPBDP_Form_Field $field Form field.
+	 * @param mixed            $value Validated value.
+	 *
+	 * @return void
+	 */
+	private function store_field_value( $field, $value ) {
+		if ( $this->editing ) {
+			$this->deferred_field_values[ $field->get_id() ] = array( $field, $value );
+			return;
+		}
+
+		$field->store_value( $this->listing->get_id(), $value );
+	}
+
+	/**
+	 * Store the field values held back while the listing was being edited.
+	 *
+	 * @since x.x
+	 *
+	 * @return void
+	 */
+	private function store_deferred_field_values() {
+		if ( ! $this->editing ) {
+			return;
+		}
+
+		foreach ( $this->deferred_field_values as $deferred ) {
+			list( $field, $value ) = $deferred;
+			$field->store_value( $this->listing->get_id(), $value );
+		}
+
+		if ( $this->edited_field_values ) {
+			$this->fire_set_field_values( $this->edited_field_values );
+		}
+	}
+
+	/**
+	 * Pass the field values to modules, or hold them until the edit is saved.
+	 *
+	 * @since x.x
+	 *
+	 * @param array $field_values Field values keyed by field ID.
+	 *
+	 * @return void
+	 */
+	private function set_field_values( $field_values ) {
+		if ( $this->editing ) {
+			$this->edited_field_values = $field_values;
+			return;
+		}
+
+		$this->fire_set_field_values( $field_values );
+	}
+
+	/**
+	 * Run the hook modules use to save their own listing data from the field values.
+	 *
+	 * @since x.x
+	 *
+	 * @param array $field_values Field values keyed by field ID.
+	 *
+	 * @return void
+	 */
+	private function fire_set_field_values( $field_values ) {
+		// FIXME: fake this (for compatibility with modules) until we move everything to wpbdp_save_listing() and
+		// friends. See #2945.
+		// phpcs:ignore WordPress.NamingConventions.ValidHookName
+		do_action_ref_array( 'WPBDP_Listing::set_field_values', array( &$this->listing, $field_values ) );
 	}
 
 	/**
@@ -1870,6 +1960,8 @@ class WPBDP__Views__Submit_Listing extends WPBDP__Authenticated_Listing_View {
 	}
 
 	private function save_listing() {
+		$this->store_deferred_field_values();
+
 		if ( ! $this->editing ) {
 			$this->listing->set_status( 'incomplete' );
 
