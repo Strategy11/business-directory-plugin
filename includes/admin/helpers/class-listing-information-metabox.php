@@ -39,10 +39,18 @@ class WPBDP__Admin__Metaboxes__Listing_Information {
 	 * @return string
 	 */
 	private function plan_info_tab() {
+		$can_edit_plan = wpbdp_user_is_admin();
+		$plans         = wpbdp_get_fee_plans();
+
+		if ( ! $can_edit_plan ) {
+			$plans = array_filter( $plans, array( 'WPBDP_Admin_Listings', 'is_free_plan' ) );
+		}
+
 		$vars = array(
-			'plans'        => wpbdp_get_fee_plans(),
-			'listing'      => $this->listing,
-			'current_plan' => $this->listing ? $this->listing->get_fee_plan() : 0,
+			'plans'         => $plans,
+			'listing'       => $this->listing,
+			'current_plan'  => $this->listing ? $this->listing->get_fee_plan() : 0,
+			'can_edit_plan' => $can_edit_plan,
 		);
 
 		return wpbdp_render_page( WPBDP_PATH . 'templates/admin/metaboxes-listing-information-plan.tpl.php', $vars );
