@@ -36,7 +36,12 @@ jQuery( function( $ ) {
 
 	// Makes sure texts displayed inside the metabox are in sync with the settings.
 	var updateText = function( plan ) {
-		var images = $('input[name="listing_plan[fee_images]"]').val();
+		const $imagesInput = $( 'input[name="listing_plan[fee_images]"]' );
+		// Users who can't edit plans have no images input, so use the assigned plan's value.
+		let images = $imagesInput.val();
+		if ( ! $imagesInput.length && plan ) {
+			images = plan.images;
+		}
 		$('#wpbdp-listing-plan-prop-images').html(images);
 
 		if ( plan ) {
@@ -147,6 +152,14 @@ jQuery( function( $ ) {
 							$metabox_tab.find('input[name="listing_plan[expiration_date]"]').val(plan.expiration_date);
 							$metabox_tab.find('input[name="listing_plan[fee_images]"]').val(plan.images);
 							updateText( plan );
+
+							// Users who can't edit plans may only pick the first one.
+							const canEditPlan = $dd
+								.closest( '[data-can-edit-plan]' )
+								.data( 'can-edit-plan' );
+							if ( 1 !== canEditPlan ) {
+								$dd.find( '.edit-value-toggle' ).remove();
+							}
 						} else if ( ! force && res.data && res.data.error && window.confirm( res.data.error ) ) {
 							assignPlan( 1 );
 						} else {

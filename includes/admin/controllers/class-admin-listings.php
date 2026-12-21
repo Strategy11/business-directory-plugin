@@ -721,7 +721,7 @@ class WPBDP_Admin_Listings {
 	 * @since 5.0
 	 */
 	public function maybe_update_plan( $post_id ) {
-		if ( ! is_admin() ) {
+		if ( ! is_admin() || ! wpbdp_user_is_admin() ) {
 			return;
 		}
 
@@ -991,6 +991,10 @@ class WPBDP_Admin_Listings {
 			wp_send_json_error();
 		}
 
+		if ( ! $this->can_assign_plan( $listing_id, $current_plan, $plan_id ) ) {
+			wp_send_json_error();
+		}
+
 		if ( ! $current_plan || (int) $current_plan->fee_id !== (int) $plan_id ) {
 			$error = wpbdp_get_var( array( 'param' => 'force' ), 'post' ) ? '' : $this->maybe_cancel_subscription( $listing );
 
@@ -1020,6 +1024,58 @@ class WPBDP_Admin_Listings {
 				'recurring'       => $fee->recurring ? __( 'Yes', 'business-directory-plugin' ) : __( 'No', 'business-directory-plugin' ),
 			)
 		);
+	}
+
+	/**
+	 * Check if the current user may assign the plan to the listing from wp-admin.
+	 *
+	 * @since x.x
+	 *
+	 * @param int|string   $listing_id   Listing ID.
+	 * @param false|object $current_plan The listing's current plan.
+	 * @param int|string   $plan_id      The plan to assign.
+	 *
+	 * @return bool
+	 */
+	private function can_assign_plan( $listing_id, $current_plan, $plan_id ) {
+		if ( wpbdp_user_is_admin() ) {
+			return true;
+		}
+
+		if ( $current_plan || ! self::is_listing_owner( $listing_id ) ) {
+			return false;
+		}
+
+		$plan = wpbdp_get_fee_plan( $plan_id );
+
+		return $plan && $plan->enabled && self::is_free_plan( $plan ) && empty( $plan->extra_data['private'] );
+	}
+
+	/**
+	 * Check if a plan costs nothing for any category selection.
+	 *
+	 * @since x.x
+	 *
+	 * @param WPBDP__Fee_Plan $plan The plan.
+	 *
+	 * @return bool
+	 */
+	public static function is_free_plan( $plan ) {
+		// is_paid_plan() covers variable pricing. Price one category to catch per-category pricing on a zero base amount.
+		return ! $plan->is_paid_plan() && ! $plan->calculate_amount( array( 0 ) );
+	}
+
+	/**
+	 * Check if the current user is the author of the listing.
+	 *
+	 * @since x.x
+	 *
+	 * @param int|string $listing_id Listing ID.
+	 *
+	 * @return bool
+	 */
+	public static function is_listing_owner( $listing_id ) {
+		return (int) get_post_field( 'post_author', $listing_id ) === get_current_user_id();
 	}
 
 	public function _add_tag_cloud( $tags ) {

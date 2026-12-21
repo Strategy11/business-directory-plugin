@@ -8,7 +8,7 @@
 
 wp_nonce_field( 'update listing plan', 'wpbdp-admin-listing-plan-nonce', false, true );
 ?>
-<div id="wpbdp-listing-metabox-plan-info" class="wpbdp-listing-metabox-tab wpbdp-admin-tab-content" tabindex="1">
+<div id="wpbdp-listing-metabox-plan-info" class="wpbdp-listing-metabox-tab wpbdp-admin-tab-content" tabindex="1" data-can-edit-plan="<?php echo $can_edit_plan ? '1' : '0'; ?>">
 	<div class="misc-pub-section">
 		<?php esc_html_e( 'Listing status', 'business-directory-plugin' ); ?>:
 		<b>
@@ -47,9 +47,10 @@ wp_nonce_field( 'update listing plan', 'wpbdp-admin-listing-plan-nonce', false, 
 					-
 				<?php endif; ?>
 			</span>
-			<a href="#" class="edit-value-toggle <?php echo $current_plan ? '' : 'wpbdp-hidden'; ?>">
-				<?php esc_html_e( 'Change plan', 'business-directory-plugin' ); ?>
-			</a>
+			<?php if ( $can_pick_plan ) : ?>
+				<a href="#" class="edit-value-toggle <?php echo $current_plan ? '' : 'wpbdp-hidden'; ?>">
+					<?php esc_html_e( 'Change plan', 'business-directory-plugin' ); ?>
+				</a>
 			<div class="value-editor" <?php echo $current_plan ? '' : 'style="display:block"'; ?>>
 				<input type="hidden" name="listing_plan[fee_id]" value="<?php echo esc_attr( $current_plan ? $current_plan->fee_id : '' ); ?>" />
 				<select name="" id="wpbdp-listing-plan-select">
@@ -77,6 +78,7 @@ wp_nonce_field( 'update listing plan', 'wpbdp-admin-listing-plan-nonce', false, 
 					<a href="#" class="cancel-edit button-cancel"><?php esc_html_e( 'Cancel', 'business-directory-plugin' ); ?></a>
 				</p>
 		</div>
+			<?php endif; ?>
 		</dd>
 		<dt><?php esc_html_e( 'Amount', 'business-directory-plugin' ); ?></dt>
 		<dd>
@@ -89,9 +91,10 @@ wp_nonce_field( 'update listing plan', 'wpbdp-admin-listing-plan-nonce', false, 
 			<span class="display-value" id="wpbdp-listing-plan-prop-expiration">
 				<?php echo esc_html( $current_plan && $current_plan->expiration_date ? wpbdp_date( strtotime( $current_plan->expiration_date ) ) : ( $listing->get_fee_plan() ? 'Never' : '-' ) ); ?>
 			</span>
-			<?php if ( ! $listing->has_subscription() ) : ?>
+			<?php if ( $can_edit_plan && ! $listing->has_subscription() ) : ?>
 				<a href="#" class="edit-value-toggle"><?php esc_html_e( 'Edit', 'business-directory-plugin' ); ?></a>
 			<?php endif; ?>
+			<?php if ( $can_edit_plan ) : ?>
 			<div class="value-editor">
 				<input type="text" name="listing_plan[expiration_date]" value="<?php echo esc_attr( $current_plan && $current_plan->expiration_date ? $current_plan->expiration_date : '' ); ?>" placeholder="<?php esc_attr_e( 'Never', 'business-directory-plugin' ); ?>" style="max-width:150px" />
 				<?php if ( ! $listing->has_subscription() ) : ?>
@@ -101,12 +104,14 @@ wp_nonce_field( 'update listing plan', 'wpbdp-admin-listing-plan-nonce', false, 
 					</p>
 				<?php endif; ?>
 			</div>
+			<?php endif; ?>
 		</dd>
 		<dt><?php esc_html_e( '# of images', 'business-directory-plugin' ); ?></dt>
 		<dd>
 			<span class="display-value" id="wpbdp-listing-plan-prop-images">
 				<?php echo esc_html( $current_plan ? $current_plan->fee->images : '-' ); ?>
 			</span>
+			<?php if ( $can_edit_plan ) : ?>
 			<a href="#" class="edit-value-toggle"><?php esc_html_e( 'Edit', 'business-directory-plugin' ); ?></a>
 			<div class="value-editor">
 				<input type="text" name="listing_plan[fee_images]" value="<?php echo esc_attr( $current_plan ? $current_plan->fee->images : 0 ); ?>" size="2" />
@@ -114,6 +119,7 @@ wp_nonce_field( 'update listing plan', 'wpbdp-admin-listing-plan-nonce', false, 
 				<a href="#" class="update-value button"><?php esc_html_e( 'OK', 'business-directory-plugin' ); ?></a>
 				<a href="#" class="cancel-edit button-cancel"><?php esc_html_e( 'Cancel', 'business-directory-plugin' ); ?></a>
 			</div>
+			<?php endif; ?>
 		</dd>
 		<dt><?php esc_html_e( 'Featured', 'business-directory-plugin' ); ?></dt>
 		<dd>
