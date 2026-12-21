@@ -1031,7 +1031,7 @@ class WPBDP_Admin_Listings {
 	 *
 	 * @since x.x
 	 *
-	 * @param object|false $current_plan The listing's current plan.
+	 * @param false|object $current_plan The listing's current plan.
 	 * @param int|string   $plan_id      The plan to assign.
 	 *
 	 * @return bool
