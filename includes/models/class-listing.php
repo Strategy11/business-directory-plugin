@@ -1448,6 +1448,28 @@ class WPBDP_Listing {
 	}
 
 	/**
+	 * Whether an attachment of this listing may be deleted along with it.
+	 *
+	 * @since x.x
+	 *
+	 * @param int $attachment_id Attachment ID.
+	 *
+	 * @return bool
+	 */
+	private function can_purge_attachment( $attachment_id ) {
+		if ( current_user_can( 'delete_post', $attachment_id ) ) {
+			return true;
+		}
+
+		$author_id = (int) get_post_field( 'post_author', $attachment_id );
+		if ( in_array( $author_id, array( get_current_user_id(), (int) get_post_field( 'post_author', $this->id ) ), true ) ) {
+			return true;
+		}
+
+		return (int) get_post_meta( $attachment_id, WPBDP_FieldTypes_Image::UPLOAD_LISTING_META, true ) === $this->id;
+	}
+
+	/**
 	 * @since 5.0
 	 */
 	public function after_delete( $context = '' ) {
@@ -1463,7 +1485,10 @@ class WPBDP_Listing {
 			)
 		);
 		foreach ( $attachments as $attachment_id ) {
-			wp_delete_attachment( $attachment_id, true );
+			// Core detaches the rest when the listing is deleted.
+			if ( $this->can_purge_attachment( $attachment_id ) ) {
+				wp_delete_attachment( $attachment_id, true );
+			}
 		}
 
 		// Remove listing fees.
