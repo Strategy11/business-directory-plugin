@@ -20,6 +20,13 @@ class AdminListingPlanCapabilityTest extends WPUnitTestCase {
 	protected $tester;
 
 	/**
+	 * The screen to restore after a test changes it.
+	 *
+	 * @var false|\WP_Screen|null
+	 */
+	private $previous_screen = false;
+
+	/**
 	 * @since x.x
 	 */
 	public static function setUpBeforeClass(): void {
@@ -35,7 +42,7 @@ class AdminListingPlanCapabilityTest extends WPUnitTestCase {
 		$_GET     = array();
 		$_POST    = array();
 		$_REQUEST = array();
-		set_current_screen( 'front' );
+		$this->restore_screen();
 		wp_set_current_user( 0 );
 		parent::tearDown();
 	}
@@ -255,8 +262,25 @@ class AdminListingPlanCapabilityTest extends WPUnitTestCase {
 			)
 		);
 
+		$this->previous_screen = $GLOBALS['current_screen'] ?? null;
 		set_current_screen( 'edit-' . WPBDP_POST_TYPE );
 		$this->get_listings_controller()->maybe_update_plan( $listing_id );
+	}
+
+	/**
+	 * Put back the screen that was active before run_save_plan() changed it.
+	 *
+	 * @since x.x
+	 *
+	 * @return void
+	 */
+	private function restore_screen() {
+		if ( false === $this->previous_screen ) {
+			return;
+		}
+
+		$GLOBALS['current_screen'] = $this->previous_screen; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$this->previous_screen     = false;
 	}
 
 	/**
