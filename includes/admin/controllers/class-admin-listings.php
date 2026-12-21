@@ -991,7 +991,7 @@ class WPBDP_Admin_Listings {
 			wp_send_json_error();
 		}
 
-		if ( ! $this->can_assign_plan( $current_plan, $plan_id ) ) {
+		if ( ! $this->can_assign_plan( $listing_id, $current_plan, $plan_id ) ) {
 			wp_send_json_error();
 		}
 
@@ -1031,23 +1031,24 @@ class WPBDP_Admin_Listings {
 	 *
 	 * @since x.x
 	 *
+	 * @param int|string   $listing_id   Listing ID.
 	 * @param false|object $current_plan The listing's current plan.
 	 * @param int|string   $plan_id      The plan to assign.
 	 *
 	 * @return bool
 	 */
-	private function can_assign_plan( $current_plan, $plan_id ) {
+	private function can_assign_plan( $listing_id, $current_plan, $plan_id ) {
 		if ( wpbdp_user_is_admin() ) {
 			return true;
 		}
 
-		if ( $current_plan ) {
+		if ( $current_plan || ! self::is_listing_owner( $listing_id ) ) {
 			return false;
 		}
 
 		$plan = wpbdp_get_fee_plan( $plan_id );
 
-		return $plan->enabled && self::is_free_plan( $plan ) && empty( $plan->extra_data['private'] );
+		return $plan && $plan->enabled && self::is_free_plan( $plan ) && empty( $plan->extra_data['private'] );
 	}
 
 	/**
@@ -1060,8 +1061,21 @@ class WPBDP_Admin_Listings {
 	 * @return bool
 	 */
 	public static function is_free_plan( $plan ) {
-		// Price it for one category too, since per-category pricing can apply on a zero base amount.
+		// is_paid_plan() covers variable pricing. Price one category to catch per-category pricing on a zero base amount.
 		return ! $plan->is_paid_plan() && ! $plan->calculate_amount( array( 0 ) );
+	}
+
+	/**
+	 * Check if the current user is the author of the listing.
+	 *
+	 * @since x.x
+	 *
+	 * @param int|string $listing_id Listing ID.
+	 *
+	 * @return bool
+	 */
+	public static function is_listing_owner( $listing_id ) {
+		return (int) get_post_field( 'post_author', $listing_id ) === get_current_user_id();
 	}
 
 	public function _add_tag_cloud( $tags ) {

@@ -8,7 +8,7 @@
 
 wp_nonce_field( 'update listing plan', 'wpbdp-admin-listing-plan-nonce', false, true );
 ?>
-<div id="wpbdp-listing-metabox-plan-info" class="wpbdp-listing-metabox-tab wpbdp-admin-tab-content" tabindex="1">
+<div id="wpbdp-listing-metabox-plan-info" class="wpbdp-listing-metabox-tab wpbdp-admin-tab-content" tabindex="1" data-can-edit-plan="<?php echo $can_edit_plan ? '1' : '0'; ?>">
 	<div class="misc-pub-section">
 		<?php esc_html_e( 'Listing status', 'business-directory-plugin' ); ?>:
 		<b>
@@ -47,12 +47,10 @@ wp_nonce_field( 'update listing plan', 'wpbdp-admin-listing-plan-nonce', false, 
 					-
 				<?php endif; ?>
 			</span>
-			<?php if ( $can_edit_plan || ! $current_plan ) : ?>
+			<?php if ( $can_pick_plan ) : ?>
 				<a href="#" class="edit-value-toggle <?php echo $current_plan ? '' : 'wpbdp-hidden'; ?>">
 					<?php esc_html_e( 'Change plan', 'business-directory-plugin' ); ?>
 				</a>
-			<?php endif; ?>
-			<?php if ( $can_edit_plan || ! $current_plan ) : ?>
 			<div class="value-editor" <?php echo $current_plan ? '' : 'style="display:block"'; ?>>
 				<input type="hidden" name="listing_plan[fee_id]" value="<?php echo esc_attr( $current_plan ? $current_plan->fee_id : '' ); ?>" />
 				<select name="" id="wpbdp-listing-plan-select">

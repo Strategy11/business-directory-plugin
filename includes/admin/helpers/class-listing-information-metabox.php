@@ -40,6 +40,7 @@ class WPBDP__Admin__Metaboxes__Listing_Information {
 	 */
 	private function plan_info_tab() {
 		$can_edit_plan = wpbdp_user_is_admin();
+		$current_plan  = $this->listing ? $this->listing->get_fee_plan() : 0;
 		$plans         = wpbdp_get_fee_plans();
 
 		if ( ! $can_edit_plan ) {
@@ -49,8 +50,9 @@ class WPBDP__Admin__Metaboxes__Listing_Information {
 		$vars = array(
 			'plans'         => $plans,
 			'listing'       => $this->listing,
-			'current_plan'  => $this->listing ? $this->listing->get_fee_plan() : 0,
+			'current_plan'  => $current_plan,
 			'can_edit_plan' => $can_edit_plan,
+			'can_pick_plan' => $can_edit_plan || ( ! $current_plan && WPBDP_Admin_Listings::is_listing_owner( $this->listing->get_id() ) ),
 		);
 
 		return wpbdp_render_page( WPBDP_PATH . 'templates/admin/metaboxes-listing-information-plan.tpl.php', $vars );
