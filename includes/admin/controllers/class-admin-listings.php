@@ -1060,11 +1060,8 @@ class WPBDP_Admin_Listings {
 	 * @return bool
 	 */
 	public static function is_free_plan( $plan ) {
-		if ( $plan->is_paid_plan() ) {
-			return false;
-		}
-
-		return 'extra' !== $plan->pricing_model || empty( $plan->pricing_details['extra'] );
+		// Price it for one category too, since per-category pricing can apply on a zero base amount.
+		return ! $plan->is_paid_plan() && ! $plan->calculate_amount( array( 0 ) );
 	}
 
 	public function _add_tag_cloud( $tags ) {
