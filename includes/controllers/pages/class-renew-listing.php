@@ -203,12 +203,7 @@ class WPBDP__Views__Renew_Listing extends WPBDP__Authenticated_Listing_View {
 			'is_renewal'  => true,
 		);
 
-		if ( $payment->save() ) {
-			if ( 0.0 === $payment->amount ) {
-				$this->listing->update_plan( $fee, array( 'recalculate' => 0 ) );
-				$this->listing->renew( 'owner' );
-			}
-		}
+		$payment->save();
 
 		$this->payment_id = $payment->id;
 
