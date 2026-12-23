@@ -604,8 +604,11 @@ class WPBDPStrpEventsController {
 		$invoice = $this->invoice;
 		$today   = gmdate( 'Y-n-d', strtotime( $parent_payment->created_at ) ) === gmdate( 'Y-n-d', $invoice->created );
 
+		// The first payment keeps the invoice id until its charge is saved, even when it was paid on a later day.
+		$is_first_invoice = ! empty( $invoice->id ) && $invoice->id === $parent_payment->gateway_tx_id;
+
 		// Is this the first payment?
-		if ( $today ) {
+		if ( $today || $is_first_invoice ) {
 			$parent_payment->gateway_tx_id = $invoice->charge;
 			$parent_payment->gateway       = 'stripe';
 			$parent_payment->save();
