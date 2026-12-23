@@ -323,6 +323,8 @@ class StripeSubscriptionCheckoutTest extends WPUnitTestCase {
 				private $response;
 
 				/**
+				 * @since x.x
+				 *
 				 * @param string $body Response body.
 				 */
 				public function __construct( $body ) {
@@ -330,6 +332,8 @@ class StripeSubscriptionCheckoutTest extends WPUnitTestCase {
 				}
 
 				/**
+				 * @since x.x
+				 *
 				 * @return object
 				 */
 				public function get_response_object() {

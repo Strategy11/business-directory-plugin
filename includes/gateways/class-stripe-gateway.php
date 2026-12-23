@@ -420,8 +420,7 @@ class WPBDPStripeGateway extends WPBDP__Payment_Gateway {
 	}
 
 	/**
-	 * @param WPBDP_Payment $payment     Payment object.
-	 * @param string        $customer_id Stripe customer ID.
+	 * @param WPBDP_Payment $payment Payment object.
 	 *
 	 * @return array
 	 */
