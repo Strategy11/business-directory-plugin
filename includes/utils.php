@@ -290,9 +290,12 @@ class WPBDP_Utils {
 			return $upload;
 		}
 
-		// Never let file metadata (like an audio ID3 title) become the attachment description.
-		$post_data     = array( 'post_content' => '' );
+		// Never let file metadata (like an audio ID3 title) become the attachment description or alt text.
+		$post_data = array( 'post_content' => '' );
+
+		add_filter( 'wp_read_image_metadata', array( __CLASS__, 'clear_image_alt_metadata' ), PHP_INT_MAX );
 		$attachment_id = $sideload ? media_handle_sideload( $file, 0, null, $post_data ) : self::handle_validated_upload( $file, $post_data );
+		remove_filter( 'wp_read_image_metadata', array( __CLASS__, 'clear_image_alt_metadata' ), PHP_INT_MAX );
 
 		if ( is_wp_error( $attachment_id ) ) {
 			$error_msg = $attachment_id->get_error_message();
@@ -305,6 +308,23 @@ class WPBDP_Utils {
 		}
 
 		return $attachment_id;
+	}
+
+	/**
+	 * Clear the alt text read from an image file.
+	 *
+	 * @since x.x
+	 *
+	 * @param array|false $image_meta Image metadata.
+	 *
+	 * @return array|false
+	 */
+	public static function clear_image_alt_metadata( $image_meta ) {
+		if ( isset( $image_meta['alt'] ) ) {
+			$image_meta['alt'] = '';
+		}
+
+		return $image_meta;
 	}
 
 	/**

@@ -144,6 +144,39 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	}
 
 	/**
+	 * Alt text stored in an image file is only imported by regular media uploads.
+	 *
+	 * @since x.x
+	 */
+	public function testMediaUploadDoesNotImportAltText() {
+		require_once ABSPATH . 'wp-admin/includes/admin.php';
+
+		if ( ! function_exists( 'wp_get_image_alttext' ) ) {
+			$this->markTestSkipped( 'This WordPress version does not read alt text from images.' );
+		}
+
+		$listing_image = WPBDP_Utils::media_upload( $this->create_png_with_alt( 'A blue square' ), true, true );
+		$this->assertIsInt( $listing_image );
+		$listing_alt  = get_post_meta( $listing_image, '_wp_attachment_image_alt', true );
+		$listing_meta = wp_get_attachment_metadata( $listing_image );
+		wp_delete_attachment( $listing_image, true );
+
+		$regular_image = media_handle_sideload(
+			array(
+				'name'     => 'regular.png',
+				'tmp_name' => $this->create_png_with_alt( 'A blue square' ),
+			)
+		);
+		$this->assertIsInt( $regular_image );
+		$regular_alt = get_post_meta( $regular_image, '_wp_attachment_image_alt', true );
+		wp_delete_attachment( $regular_image, true );
+
+		$this->assertSame( '', $listing_alt );
+		$this->assertSame( '', $listing_meta['image_meta']['alt'] );
+		$this->assertSame( 'A blue square', $regular_alt );
+	}
+
+	/**
 	 * Record the file WordPress is about to store, then stop the upload.
 	 * Test files are not real uploads, so WordPress would refuse them later anyway.
 	 *
@@ -312,5 +345,28 @@ class ListingImageUploadTest extends WPUnitTestCase {
 	 */
 	private function get_png() {
 		return base64_decode( 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==' );
+	}
+
+	/**
+	 * Create a temporary PNG with alt text in its XMP metadata.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $alt Alt text.
+	 *
+	 * @return string File path.
+	 */
+	private function create_png_with_alt( $alt ) {
+		$xmp = '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+			. '<rdf:Description xmlns:Iptc4xmpCore="http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/"><Iptc4xmpCore:AltTextAccessibility>'
+			. '<rdf:Alt><rdf:li xml:lang="x-default">' . $alt . '</rdf:li></rdf:Alt>'
+			. '</Iptc4xmpCore:AltTextAccessibility></rdf:Description></rdf:RDF></x:xmpmeta>';
+
+		$path = get_temp_dir() . uniqid( 'wpbdp-' ) . '.png';
+		file_put_contents( $path, $this->get_png() . $xmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+
+		$this->tmp_files[] = $path;
+
+		return $path;
 	}
 }
