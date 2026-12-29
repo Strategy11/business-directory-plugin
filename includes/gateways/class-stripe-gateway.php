@@ -257,7 +257,7 @@ class WPBDPStripeGateway extends WPBDP__Payment_Gateway {
 
 		foreach ( $possible_customer_ids as $uid => $sid ) {
 			$customer_id = WPBDPStrpConnectHelper::get_customer_id( array( 'customer_id' => $sid ) );
-			if ( $this->is_connect_error( $customer_id ) ) {
+			if ( is_wp_error( $customer_id ) ) {
 				// The customer could not be checked, so keep the saved ID for the next try.
 				return null;
 			}
@@ -289,7 +289,7 @@ class WPBDPStripeGateway extends WPBDP__Payment_Gateway {
 		}
 
 		$customer_id = WPBDPStrpConnectHelper::get_customer_id( $this->new_customer_data( $payment ) );
-		if ( false === $customer_id || $this->is_connect_error( $customer_id ) ) {
+		if ( false === $customer_id || is_wp_error( $customer_id ) ) {
 			return null;
 		}
 
@@ -307,20 +307,6 @@ class WPBDPStripeGateway extends WPBDP__Payment_Gateway {
 		}
 
 		return $customer;
-	}
-
-	/**
-	 * Check if a customer lookup returned an error message instead of a customer ID.
-	 * Stripe IDs never include spaces.
-	 *
-	 * @since x.x
-	 *
-	 * @param false|string $customer_id Customer ID, error message, or false.
-	 *
-	 * @return bool
-	 */
-	private function is_connect_error( $customer_id ) {
-		return is_string( $customer_id ) && false !== strpos( $customer_id, ' ' );
 	}
 
 	/**

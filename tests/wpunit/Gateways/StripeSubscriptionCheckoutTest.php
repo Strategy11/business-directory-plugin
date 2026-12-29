@@ -129,13 +129,17 @@ class StripeSubscriptionCheckoutTest extends WPUnitTestCase {
 	 * An error from the Connect server is not used as the ID of a new customer.
 	 *
 	 * @since x.x
+	 *
+	 * @dataProvider connect_error_provider
+	 *
+	 * @param string $error Error message sent by the Connect server.
 	 */
-	public function testErrorIsNotSavedAsNewCustomer() {
+	public function testErrorIsNotSavedAsNewCustomer( $error ) {
 		wp_set_current_user( 1 );
 		delete_user_meta( 1, WPBDPStrpAppHelper::customer_meta_name() );
 		$payment = $this->create_recurring_payment();
 
-		$this->responses['get_customer'] = 'Response from server is invalid';
+		$this->responses['get_customer'] = $error;
 
 		$this->assertInstanceOf( WP_Error::class, $this->create_session( $payment ) );
 		$this->assertNotContains( 'create_checkout_session', $this->requests );
@@ -147,13 +151,17 @@ class StripeSubscriptionCheckoutTest extends WPUnitTestCase {
 	 * A failed lookup keeps the saved customer, and the next try uses it.
 	 *
 	 * @since x.x
+	 *
+	 * @dataProvider connect_error_provider
+	 *
+	 * @param string $error Error message sent by the Connect server.
 	 */
-	public function testErrorKeepsSavedCustomer() {
+	public function testErrorKeepsSavedCustomer( $error ) {
 		wp_set_current_user( 1 );
 		update_user_meta( 1, WPBDPStrpAppHelper::customer_meta_name(), 'cus_saved' );
 		$payment = $this->create_recurring_payment();
 
-		$this->responses['get_customer'] = 'Response from server is invalid';
+		$this->responses['get_customer'] = $error;
 
 		$this->assertInstanceOf( WP_Error::class, $this->create_session( $payment ) );
 		$this->assertSame( array( 'get_customer' ), array_values( array_unique( $this->requests ) ) );
@@ -170,6 +178,20 @@ class StripeSubscriptionCheckoutTest extends WPUnitTestCase {
 		);
 
 		$this->assertSame( 'cs_test', $this->create_session( $payment )->id );
+	}
+
+	/**
+	 * Error messages are detected by the failed request, not by how they look.
+	 *
+	 * @since x.x
+	 *
+	 * @return array
+	 */
+	public function connect_error_provider() {
+		return array(
+			'message with spaces'    => array( 'Response from server is invalid' ),
+			'message without spaces' => array( 'customer_lookup_failed' ),
+		);
 	}
 
 	/**
