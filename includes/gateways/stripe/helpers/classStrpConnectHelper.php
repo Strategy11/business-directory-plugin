@@ -608,13 +608,13 @@ class WPBDPStrpConnectHelper {
 	/**
 	 * @param array $options
 	 *
-	 * @return false|string
+	 * @return false|string|WP_Error False if no customer was found, WP_Error if the lookup failed.
 	 */
 	public static function get_customer_id( $options ) {
 		$data    = self::post_with_authenticated_body( 'get_customer', compact( 'options' ) );
 		$success = false !== $data;
 		if ( ! $success ) {
-			return self::latest_error_message();
+			return new WP_Error( 'wpbdp_stripe_customer_lookup_failed', (string) self::latest_error_message() );
 		}
 		if ( empty( $data->customer_id ) ) {
 			return false;

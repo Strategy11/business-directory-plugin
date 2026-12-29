@@ -257,6 +257,11 @@ class WPBDPStripeGateway extends WPBDP__Payment_Gateway {
 
 		foreach ( $possible_customer_ids as $uid => $sid ) {
 			$customer_id = WPBDPStrpConnectHelper::get_customer_id( array( 'customer_id' => $sid ) );
+			if ( is_wp_error( $customer_id ) ) {
+				// The customer could not be checked, so keep the saved ID for the next try.
+				return null;
+			}
+
 			if ( false !== $customer_id ) {
 				$customer     = new stdClass();
 				$customer->id = $customer_id;
@@ -284,7 +289,7 @@ class WPBDPStripeGateway extends WPBDP__Payment_Gateway {
 		}
 
 		$customer_id = WPBDPStrpConnectHelper::get_customer_id( $this->new_customer_data( $payment ) );
-		if ( false === $customer_id ) {
+		if ( false === $customer_id || is_wp_error( $customer_id ) ) {
 			return null;
 		}
 
@@ -405,7 +410,7 @@ class WPBDPStripeGateway extends WPBDP__Payment_Gateway {
 	 *
 	 * @return array
 	 */
-	private function get_session_parameters( $payment ) {
+	private function get_session_parameters( $payment, $customer_id ) {
 		$parameters = array(
 			'billing_address_collection' => $this->get_option( 'billing-address-check' ) ? 'required' : 'auto',
 			'payment_method_types'       => array( 'card' ),
@@ -414,7 +419,7 @@ class WPBDPStripeGateway extends WPBDP__Payment_Gateway {
 			'cancel_url'                 => $payment->get_cancel_url(),
 		);
 
-		$parameters['customer'] = $this->get_stripe_customer( $payment )->id;
+		$parameters['customer'] = $customer_id;
 
 		if ( $payment->has_item_type( 'recurring_plan' ) ) {
 			$plan = $this->get_stripe_plan( $payment );
@@ -600,7 +605,8 @@ class WPBDPStripeGateway extends WPBDP__Payment_Gateway {
 	private function create_stripe_session( $payment ) {
 		$payment->gateway = $this->get_id();
 
-		$session = WPBDPStrpConnectHelper::create_checkout_session( $this->get_session_parameters( $payment ) );
+		$customer = $this->get_stripe_customer( $payment );
+		$session  = $customer ? WPBDPStrpConnectHelper::create_checkout_session( $this->get_session_parameters( $payment, $customer->id ) ) : false;
 
 		if ( false === $session ) {
 			return new WP_Error( 'stripe_no_session', 'Failed to create checkout session' );
