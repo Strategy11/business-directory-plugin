@@ -337,7 +337,9 @@ function wpbdp_user_can( $action, $listing_id = null, $user_id = null ) {
 			}
 			break;
 		case 'flagging':
-			if ( wpbdp_get_option( 'listing-flagging-register-users' ) ) {
+			if ( 'publish' !== $post->post_status ) {
+				$res = false;
+			} elseif ( wpbdp_get_option( 'listing-flagging-register-users' ) ) {
 				$res = is_user_logged_in() && false === WPBDP__Listing_Flagging::user_has_flagged( $listing_id, get_current_user_id() );
 			} else {
 				$res = true;
