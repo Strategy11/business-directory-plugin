@@ -47,6 +47,23 @@ class WPBDP_Email {
 		}
 	}
 
+	/**
+	 * Set a single Reply-To address with an optional display name.
+	 *
+	 * @since x.x
+	 *
+	 * @param string $email Reply-To email address.
+	 * @param string $name  Display name.
+	 *
+	 * @return void
+	 */
+	public function set_reply_to( $email, $name = '' ) {
+		$name = preg_replace( '/[\s,;<>"]+/', ' ', $name );
+		$name = trim( mb_substr( trim( $name ), 0, 100 ) );
+
+		$this->reply_to = '' === $name ? $email : "{$name} <{$email}>";
+	}
+
 	private function prepare_html() {
 		$text = '';
 

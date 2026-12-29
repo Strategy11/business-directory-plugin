@@ -22,7 +22,7 @@ class WPBDP__Views__Flag_Listing extends WPBDP__View {
 		$this->listing_id = absint( wpbdp_get_var( array( 'param' => 'listing_id' ), 'request' ) );
 		$this->listing    = wpbdp_get_listing( $this->listing_id );
 
-		if ( ! $this->listing ) {
+		if ( ! $this->listing || ! $this->listing->is_published() ) {
 			exit;
 		}
 

@@ -301,8 +301,8 @@ class WPBDP__Views__Listing_Contact extends WPBDP__View {
 		$email           = wpbdp_email_from_template( 'email-templates-contact', $replacements );
 		$email->body     = apply_filters( 'wpbdp_contact_form_email_body', $email->body );
 		$email->to       = wpbusdirman_get_the_business_email( $listing_id );
-		$email->reply_to = "{$this->name} <{$this->email}>";
 		$email->template = 'businessdirectory-email';
+		$email->set_reply_to( $this->email, $this->name );
 
 		$html = '';
 
